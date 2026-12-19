@@ -14,6 +14,41 @@ export const auth = betterAuth({
         minPasswordLength: 6,
         maxPasswordLength: 18,
     },
+    user: {
+        additionalFields: {
+            userRole: {
+                type: ["buyer", "operator", "admin"],
+                input: true,
+                defaultValue: "buyer",
+                required: true,
+            },
+            phone: {
+                type: "string",
+                input: true,
+                required: true,
+            },
+            district: {
+                type: "string",
+                input: true,
+                required: true,
+            },
+            address: {
+                type: "string",
+                input: true,
+                required: true,
+            },
+            farmName: {
+                type: "string",
+                input: true,
+                required: false,
+            },
+            isVerified: {
+                type: "boolean",
+                input: true,
+                required: false,
+            },
+        }
+    },
     database: mongodbAdapter(db, {
         client,
     }),
