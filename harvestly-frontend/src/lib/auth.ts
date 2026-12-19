@@ -14,6 +14,12 @@ export const auth = betterAuth({
         minPasswordLength: 6,
         maxPasswordLength: 18,
     },
+    socialProviders: {
+        google: {
+            clientId: process.env.GOOGLE_CLIENT_ID as string,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+        },
+    },
     user: {
         additionalFields: {
             userRole: {
@@ -26,16 +32,19 @@ export const auth = betterAuth({
                 type: "string",
                 input: true,
                 required: true,
+                defaultValue: "",
             },
             district: {
                 type: "string",
                 input: true,
                 required: true,
+                defaultValue: "",
             },
             address: {
                 type: "string",
                 input: true,
                 required: true,
+                defaultValue: "",
             },
             farmName: {
                 type: "string",

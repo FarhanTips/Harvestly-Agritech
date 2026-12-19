@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast"
 import { ArrowLeft, ArrowRight, Check, ImagePlus, Lock, Mail, Upload, User } from "lucide-react"
 
+
 const inputClassName = "h-10 w-full min-w-0 rounded-xl border-stone-200 bg-stone-50/60 px-3.5 pl-10 text-sm text-stone-900 transition-colors placeholder:text-stone-400 focus-visible:border-orange-400 focus-visible:ring-2 focus-visible:ring-orange-100 dark:border-stone-200 dark:bg-stone-50 dark:text-stone-900 dark:placeholder:text-stone-400 sm:h-11 sm:text-sm"
 
 const passwordRules = [
@@ -136,14 +137,13 @@ export default function SignUpPage() {
             description: "Your account has been created successfully!",
         });
 
-        router.push("/");
+        router.push("/sign-in");
     };
 
     const handleGoogleSignUp = async () => {
         const { error } = await authClient.signIn.social({
             provider: "google",
             callbackURL: "/",
-            errorCallbackURL: "/sign-up",
         });
         console.log("Check rror", error);
         if (error) {
