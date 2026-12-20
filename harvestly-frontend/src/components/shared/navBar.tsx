@@ -66,7 +66,7 @@ const NavBar = () => {
                             
                         </span>
 
-                        <span className="mt-1 hidden text-[9px] font-semibold tracking-[0.12em] text-slate-500 uppercase sm:block">
+                        <span className="mt-1 text-[8px] sm:text-[9px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
                             From Our Soil to Your Home
                         </span>
                     </div>

@@ -1,6 +1,3 @@
-
-
-
 "use client"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from "@/components/ui/field"
@@ -10,9 +7,10 @@ import Link from "next/link"
 import { SyntheticEvent } from "react"
 import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast"
-import { ArrowLeft, ArrowRight, Lock, Mail} from "lucide-react"
+import { ArrowLeft, ArrowRight, Lock, Mail } from "lucide-react"
+import AuthShell from "@/components/shared/authShell"
 
-const inputClassName = "h-10 w-full min-w-0 rounded-xl border-stone-200 bg-stone-50/60 px-3 pl-10 text-xs text-stone-900 transition-colors placeholder:text-stone-400 focus-visible:border-orange-400 focus-visible:ring-2 focus-visible:ring-orange-100 sm:h-11 sm:px-3.5 sm:pl-10 sm:text-sm dark:border-stone-200 dark:bg-stone-50 dark:text-stone-900 dark:placeholder:text-stone-400"
+const inputClassName = "h-10 w-full min-w-0 rounded-xl border-stone-200 bg-stone-50/60 px-3 pl-10 text-xs text-stone-900 transition-colors placeholder:text-stone-400 focus-visible:border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-100 sm:h-11 sm:px-3.5 sm:pl-10 sm:text-sm dark:border-stone-200 dark:bg-stone-50 dark:text-stone-900 dark:placeholder:text-stone-400"
 
 
 export default function LogInPage() {
@@ -70,16 +68,16 @@ export default function LogInPage() {
     };
 
     return (
-        <div>
+        <AuthShell>
             {/* Heading */}
             <div className="mb-6 sm:mb-8">
-                <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-orange-50 px-2.5 py-1 text-[9px] font-bold tracking-[0.15em] text-orange-700 uppercase ring-1 ring-orange-100 sm:px-3 sm:text-[10px] sm:tracking-[0.18em]">
-                    <span className="size-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
+                <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-bold tracking-[0.15em] text-emerald-700 uppercase ring-1 ring-emerald-100 sm:px-3 sm:text-[10px] sm:tracking-[0.18em]">
+                    <span className="size-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
                     Welcome back
                 </span>
 
                 <h2 className="mt-3 text-xl leading-tight font-extrabold tracking-tight text-stone-900 sm:mt-4 sm:text-2xl md:text-3xl">
-                    Sign in to NextGear
+                    Sign in to Harvestly
                 </h2>
 
                 <p className="mt-2 text-xs leading-relaxed text-stone-500 sm:text-sm">
@@ -95,7 +93,7 @@ export default function LogInPage() {
                             onClick={handleGoogleSignIn}
                             variant="outline"
                             type="button"
-                            className="h-10 w-full cursor-pointer gap-2 rounded-xl border-stone-200 bg-white px-3 text-xs font-semibold text-stone-700 shadow-sm transition-colors hover:border-orange-200 hover:bg-orange-50 hover:text-stone-900 sm:h-11 sm:gap-2.5 sm:px-4 sm:text-sm dark:border-stone-200 dark:bg-white dark:text-stone-700 dark:hover:bg-orange-50"
+                            className="h-10 w-full cursor-pointer gap-2 rounded-xl border-stone-200 bg-white px-3 text-xs font-semibold text-stone-700 shadow-sm transition-colors hover:border-emerald-200 hover:bg-emerald-50 hover:text-stone-900 sm:h-11 sm:gap-2.5 sm:px-4 sm:text-sm dark:border-stone-200 dark:bg-white dark:text-stone-700 dark:hover:bg-emerald-50"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="size-3.5 shrink-0 sm:size-4" aria-hidden="true">
                                 <path
@@ -155,7 +153,7 @@ export default function LogInPage() {
                     <Field className="pt-1">
                         <Button
                             type="submit"
-                            className="h-10 w-full cursor-pointer gap-2 rounded-xl bg-linear-to-r from-orange-600 to-amber-500 px-3 text-xs font-bold text-white shadow-lg shadow-orange-600/25 transition-all duration-200 hover:from-orange-500 hover:to-amber-400 hover:shadow-orange-500/30 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 sm:h-11 sm:px-4 sm:text-sm"
+                            className="h-10 w-full cursor-pointer gap-2 rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white shadow-lg shadow-emerald-600/25 transition-all duration-200 hover:bg-emerald-700 hover:shadow-emerald-500/30 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:h-11 sm:px-4 sm:text-sm"
                         >
                             Sign in
                             <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -163,7 +161,7 @@ export default function LogInPage() {
 
                         <FieldDescription className="text-center text-xs leading-relaxed text-stone-500 sm:text-sm">
                             Don&apos;t have an account?{" "}
-                            <Link href="/sign-up" className="font-semibold text-orange-600 underline-offset-4 hover:text-orange-700 hover:underline">
+                            <Link href="/sign-up" className="font-semibold text-emerald-600 underline-offset-4 hover:text-emerald-700 hover:underline">
                                 Create one
                             </Link>
                         </FieldDescription>
@@ -174,13 +172,12 @@ export default function LogInPage() {
             <div className="mt-6 text-center sm:mt-8">
                 <Link
                     href="/"
-                    className="inline-flex items-center gap-1.5 text-[11px] font-medium text-stone-400 transition-colors hover:text-orange-600 sm:text-xs"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-medium text-stone-400 transition-colors hover:text-emerald-600 sm:text-xs"
                 >
                     <ArrowLeft className="size-3.5" aria-hidden="true" />
                     Back to homepage
                 </Link>
             </div>
-        </div>
+        </AuthShell>
     )
 }
-
