@@ -43,7 +43,7 @@ export default function SignUpPage() {
 
     const router = useRouter();
 
-    const [role, setRole] = useState<"buyer" | "operator">("buyer");
+    const [role, setRole] = useState<"user" | "operator">("user");
 
     const [photo, setPhoto] = useState<File | null>(null);
     const [photoName, setPhotoName] = useState("");
@@ -202,8 +202,8 @@ export default function SignUpPage() {
                         <div className="grid grid-cols-2 gap-3">
                             <button
                                 type="button"
-                                onClick={() => setRole("buyer")}
-                                className={`rounded-xl border p-4 transition-all ${role === "buyer"
+                                onClick={() => setRole("user")}
+                                className={`rounded-xl border p-4 transition-all ${role === "user"
                                     ? "border-emerald-600 bg-emerald-50 text-emerald-700"
                                     : "border-stone-200 hover:border-emerald-300"
                                     }`}
