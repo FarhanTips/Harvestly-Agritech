@@ -1,15 +1,20 @@
-
 "use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {ArrowRight,ChevronDown,LogIn,LogOut,} from "lucide-react";
+import { ArrowRight, ChevronDown, LogIn, LogOut } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {DropdownMenu,DropdownMenuContent,DropdownMenuGroup,DropdownMenuItem,DropdownMenuSeparator,DropdownMenuTrigger,} from "@/components/ui/dropdown-menu";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuGroup,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "../ui/button";
 import { toast } from "../ui/toast";
-
 
 const UserInfo = () => {
     const router = useRouter();
@@ -20,8 +25,14 @@ const UserInfo = () => {
         return (
             <div className="flex items-center gap-2" role="status">
                 <span className="sr-only">Loading account</span>
-                <div className="size-8 animate-pulse rounded-full bg-slate-100 sm:size-9 md:size-10" aria-hidden="true" />
-                <div className="hidden h-6 w-20 animate-pulse rounded-full bg-slate-100 sm:block sm:h-7 sm:w-24" aria-hidden="true" />
+                <div
+                    className="size-8 animate-pulse rounded-full bg-emerald-100/70 sm:size-9 md:size-10"
+                    aria-hidden="true"
+                />
+                <div
+                    className="hidden h-6 w-20 animate-pulse rounded-full bg-emerald-100/70 sm:block sm:h-7 sm:w-24"
+                    aria-hidden="true"
+                />
             </div>
         );
     }
@@ -44,25 +55,22 @@ const UserInfo = () => {
     if (!session?.user) {
         return (
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-                {/* Login - Premium glass design */}
+                {/* Login */}
                 <Link
                     href="/sign-in"
-                    className="group inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-orange-200/80 bg-white/75 px-3 text-[11px] font-bold text-slate-700 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-600 hover:shadow-[0_5px_16px_-5px_rgba(249,115,22,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 active:translate-y-0 sm:h-9 sm:gap-2 sm:px-4 sm:text-xs md:h-10 md:text-sm"
+                    className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3 text-[11px] font-bold text-slate-700 shadow-sm transition-colors duration-200 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:h-9 sm:gap-2 sm:px-4 sm:text-xs md:h-10 md:text-sm"
                 >
-                    <LogIn className="size-3.5 transition-transform duration-300 group-hover:-translate-x-0.5 sm:size-4" />
+                    <LogIn className="size-3.5 sm:size-4" />
                     Log in
                 </Link>
 
-                {/* Register - Premium gradient design */}
+                {/* Register */}
                 <Link
                     href="/sign-up"
-                    className="hidden sm:inline-flex group relative h-8 items-center justify-center gap-1.5 overflow-hidden rounded-full bg-linear-to-r from-orange-500 via-orange-500 to-amber-400 px-3 text-[11px] font-bold text-white shadow-[0_4px_14px_-3px_rgba(249,115,22,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_7px_20px_-4px_rgba(249,115,22,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 active:translate-y-0 sm:h-9 sm:gap-2 sm:px-4 sm:text-xs md:h-10 md:px-5 md:text-sm"
+                    className="hidden h-8 items-center justify-center gap-1.5 rounded-full bg-emerald-600 px-3 text-[11px] font-bold text-white shadow-sm shadow-emerald-600/30 transition-colors duration-200 hover:bg-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:inline-flex sm:h-9 sm:gap-2 sm:px-4 sm:text-xs md:h-10 md:px-5 md:text-sm"
                 >
-                    <span className="absolute inset-0 bg-linear-to-b from-white/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-                    <span className="relative">Register</span>
-
-                    <ArrowRight className="relative size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 sm:size-4" />
+                    Register
+                    <ArrowRight className="size-3.5 sm:size-4" />
                 </Link>
             </div>
         );
@@ -72,15 +80,13 @@ const UserInfo = () => {
 
     return (
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-
             {/* Dashboard - Desktop */}
             <Link
                 href={`/${session?.user.userRole}`}
-                className="group hidden h-8 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-200 hover:bg-orange-50/60 hover:text-orange-600 hover:shadow-md active:translate-y-0 sm:inline-flex sm:h-9 sm:gap-2 sm:px-3 sm:text-xs md:h-10 md:px-4 md:text-sm"
+                className="group hidden h-8 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-700 shadow-sm transition-colors duration-200 hover:border-emerald-200 hover:bg-emerald-50/60 hover:text-emerald-700 sm:inline-flex sm:h-9 sm:gap-2 sm:px-3 sm:text-xs md:h-10 md:px-4 md:text-sm"
             >
                 Dashboard
-
-                <ArrowRight className="size-3.5 text-slate-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-orange-500 sm:size-4" />
+                <ArrowRight className="size-3.5 text-slate-400 transition-colors duration-200 group-hover:text-emerald-600 sm:size-4" />
             </Link>
 
             {/* Account Dropdown */}
@@ -90,9 +96,9 @@ const UserInfo = () => {
                         <Button
                             variant="ghost"
                             title={session?.user.name}
-                            className="group h-8 cursor-pointer gap-1 rounded-xl border border-slate-200 bg-white px-1 shadow-sm transition-all duration-300 hover:border-orange-200 hover:bg-orange-50/50 hover:shadow-md sm:h-9 sm:gap-2 sm:px-1.5 md:h-10 md:pr-2.5"
+                            className="group h-8 cursor-pointer gap-1 rounded-xl border border-slate-200 bg-white px-1 shadow-sm transition-colors duration-200 hover:border-emerald-200 hover:bg-emerald-50/60 sm:h-9 sm:gap-2 sm:px-1.5 md:h-10 md:pr-2.5"
                         >
-                            <Avatar className="size-6 ring-2 ring-white shadow-sm sm:size-7 md:size-8">
+                            <Avatar className="size-6 shadow-sm ring-2 ring-white sm:size-7 md:size-8">
                                 <AvatarImage
                                     src={
                                         session.user.image?.startsWith("http")
@@ -102,7 +108,7 @@ const UserInfo = () => {
                                     alt={session.user.name || "User"}
                                 />
 
-                                <AvatarFallback className="bg-linear-to-br from-orange-500 to-amber-500 text-[10px] font-bold text-white sm:text-xs">
+                                <AvatarFallback className="bg-emerald-600 text-[10px] font-bold text-white sm:text-xs">
                                     {initial}
                                 </AvatarFallback>
                             </Avatar>
@@ -119,7 +125,7 @@ const UserInfo = () => {
                             </span>
 
                             <ChevronDown
-                                className="hidden size-3 text-slate-400 transition-all duration-300 group-hover:text-orange-500 group-data-[state=open]:rotate-180 sm:block md:size-3.5"
+                                className="hidden size-3 text-slate-400 transition-transform duration-200 group-hover:text-emerald-600 group-data-[state=open]:rotate-180 sm:block md:size-3.5"
                                 aria-hidden="true"
                             />
                         </Button>
@@ -129,15 +135,12 @@ const UserInfo = () => {
                 <DropdownMenuContent
                     align="end"
                     sideOffset={8}
-                    className="w-[min(17rem,calc(100vw-1rem))] overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-1.5 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.18),0_8px_20px_-8px_rgba(15,23,42,0.08)] backdrop-blur-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95"
+                    className="w-[min(17rem,calc(100vw-1rem))] overflow-hidden rounded-2xl border border-emerald-100 bg-white p-1.5 shadow-[0_20px_50px_-12px_rgba(5,150,105,0.2)] backdrop-blur-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95"
                 >
-
                     {/* Profile Header */}
                     <DropdownMenuGroup>
-                        <div className="relative flex items-center gap-2.5 overflow-hidden rounded-xl bg-linear-to-br from-orange-50 via-white to-amber-50/60 px-2.5 py-0 ring-1 ring-orange-100/60 sm:gap-3 sm:p-3">
-                            <div className="absolute -top-8 -right-8 size-24 rounded-full bg-orange-200/20 blur-2xl" />
-
-                            <Avatar className="relative size-9 shrink-0 ring-2 ring-white shadow-md sm:size-10">
+                        <div className="flex items-center gap-2.5 rounded-xl bg-emerald-50/80 px-2.5 py-2 ring-1 ring-emerald-100/70 sm:gap-3 sm:p-3">
+                            <Avatar className="size-9 shrink-0 shadow-sm ring-2 ring-white sm:size-10">
                                 <AvatarImage
                                     src={
                                         session.user.image?.startsWith("http")
@@ -147,12 +150,12 @@ const UserInfo = () => {
                                     alt={session.user.name || "User"}
                                 />
 
-                                <AvatarFallback className="bg-linear-to-br from-orange-500 to-amber-500 text-xs font-bold text-white sm:text-sm">
+                                <AvatarFallback className="bg-emerald-600 text-xs font-bold text-white sm:text-sm">
                                     {initial}
                                 </AvatarFallback>
                             </Avatar>
 
-                            <div className="relative min-w-0 flex-1">
+                            <div className="min-w-0 flex-1">
                                 <p className="truncate text-xs font-bold tracking-tight text-slate-900 sm:text-sm">
                                     {session.user.name}
                                 </p>
@@ -164,28 +167,24 @@ const UserInfo = () => {
                         </div>
                     </DropdownMenuGroup>
 
-                    <DropdownMenuSeparator className="my-1.5 bg-slate-100/80" />
-
+                    <DropdownMenuSeparator className="my-1.5 bg-emerald-100/70" />
 
                     {/* Dashboard - Mobile */}
                     <div className="sm:hidden">
-                        <DropdownMenuSeparator className="my-1.5 bg-slate-100/80" />
-
-                        <DropdownMenuItem className="group cursor-pointer rounded-xl p-0 focus:bg-orange-50">
+                        <DropdownMenuItem className="group cursor-pointer rounded-xl p-0 focus:bg-emerald-50">
                             <Link
                                 href={`/${session?.user.userRole}`}
-                                className="flex min-h-10 w-full items-center gap-2.5 px-2 py-2 text-xs font-medium text-slate-700 transition-colors duration-200 group-focus:text-orange-700"
+                                className="flex min-h-10 w-full items-center gap-2.5 px-2 py-2 text-xs font-medium text-slate-700 transition-colors duration-200 group-focus:text-emerald-700"
                             >
-                                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-500 ring-1 ring-slate-200/60 group-focus:bg-orange-100 group-focus:text-orange-600">
+                                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-500 ring-1 ring-slate-200/60 group-focus:bg-emerald-100 group-focus:text-emerald-600">
                                     <ArrowRight className="size-3.5" aria-hidden="true" />
                                 </span>
-
                                 Dashboard
                             </Link>
                         </DropdownMenuItem>
-                    </div>
 
-                    <DropdownMenuSeparator className="my-1.5 bg-slate-100/80" />
+                        <DropdownMenuSeparator className="my-1.5 bg-emerald-100/70" />
+                    </div>
 
                     {/* Sign Out */}
                     <DropdownMenuGroup>
@@ -194,14 +193,12 @@ const UserInfo = () => {
                             onClick={handleSignOut}
                             className="group min-h-10 cursor-pointer gap-2.5 rounded-xl px-2 py-0 text-xs font-medium focus:bg-red-50 sm:min-h-11 sm:gap-3 sm:text-sm"
                         >
-                            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-red-50 text-red-500 ring-1 ring-red-100 transition-all duration-200 group-focus:bg-red-100 group-focus:ring-red-200 sm:size-8">
+                            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-red-50 text-red-500 ring-1 ring-red-100 transition-colors duration-200 group-focus:bg-red-100 group-focus:ring-red-200 sm:size-8">
                                 <LogOut className="size-3.5 sm:size-4" aria-hidden="true" />
                             </span>
-
                             Sign out
                         </DropdownMenuItem>
                     </DropdownMenuGroup>
-
                 </DropdownMenuContent>
             </DropdownMenu>
         </div>
