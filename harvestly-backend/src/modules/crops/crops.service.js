@@ -27,3 +27,8 @@ export const updateCropStatusService = async (id, body) => {
 
 }
 
+
+export const deleteCropService = async (id) => {
+    const result = await cropsCollection.deleteOne({_id: new ObjectId(id)});
+    return result;
+}
