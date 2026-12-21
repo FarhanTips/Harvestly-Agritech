@@ -1,12 +1,13 @@
 
 
-import { CalendarDays, Pencil, ShieldCheck, Sprout, Trash2 } from "lucide-react";
+import { CalendarDays, Pencil, ShieldCheck, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAllCrops } from "@/lib/api/crops";
 import { getSession } from "@/lib/core/server";
 import { CropType } from "@/lib/types/cropType";
 import { AddCropsDialog } from "./_components/addCropsDialog";
 import { CropStatusSwitch } from "./_components/crop-status-switch";
+import { DeleteCroptDialog } from "./_components/deleteCropDialog";
 
 const categoryStyles: Record<string, string> = {
     Fruit: "border-orange-200 bg-orange-50 text-orange-700",
@@ -109,7 +110,7 @@ const CcropsPage = async () => {
                                             </span>
                                         </td>
                                         <td className="px-4 py-3">
-                                            <CropStatusSwitch crop={crop}/>
+                                            <CropStatusSwitch crop={crop} />
                                         </td>
                                         <td className="px-4 py-3">
                                             <div className="flex items-center justify-end gap-2">
@@ -122,15 +123,7 @@ const CcropsPage = async () => {
                                                 >
                                                     <Pencil className="size-4" />
                                                 </Button>
-                                                <Button
-                                                    type="button"
-                                                    variant="destructive"
-                                                    size="icon-sm"
-                                                    className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100"
-                                                    aria-label={`Delete ${crop.name}`}
-                                                >
-                                                    <Trash2 className="size-4" />
-                                                </Button>
+                                                <DeleteCroptDialog cropId={crop._id}></DeleteCroptDialog>
                                             </div>
                                         </td>
                                     </tr>
@@ -179,7 +172,7 @@ const CcropsPage = async () => {
                                         : "border-rose-100 bg-rose-50/35"
                                         }`}
                                 >
-                                    <CropStatusSwitch crop={crop}/>
+                                    <CropStatusSwitch crop={crop} />
 
                                     <div className="flex items-center gap-2">
                                         <Button
@@ -191,15 +184,7 @@ const CcropsPage = async () => {
                                         >
                                             <Pencil className="size-4" />
                                         </Button>
-                                        <Button
-                                            type="button"
-                                            variant="destructive"
-                                            size="icon-sm"
-                                            className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100"
-                                            aria-label={`Delete ${crop.name}`}
-                                        >
-                                            <Trash2 className="size-4" />
-                                        </Button>
+                                        <DeleteCroptDialog cropId={crop._id}></DeleteCroptDialog>
                                     </div>
                                 </div>
                             </article>

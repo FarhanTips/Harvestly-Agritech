@@ -19,3 +19,11 @@ export const updateCropStatus = async (cropId: string, status: boolean) => {
 
     return res;
 };
+
+export const deleteCrop = async (cropId: string) => {
+
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/crops/delete-crop/${cropId}`;
+    const res = await authMutate(api, "DELETE");
+
+    return res;
+};
