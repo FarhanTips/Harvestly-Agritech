@@ -8,3 +8,9 @@ export const createCropService = async (newCrop) => {
     return result;
 }
 
+
+export const getAllCropsService = async () => {
+    const result = await cropsCollection.find().toArray();
+    return result;
+}
+
