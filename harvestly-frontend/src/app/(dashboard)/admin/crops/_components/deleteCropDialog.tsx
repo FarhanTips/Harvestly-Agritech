@@ -37,7 +37,7 @@ export function DeleteCroptDialog({ cropId }: DeleteCropDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={setOpen}>
             <AlertDialogTrigger
-                render={<Button variant="destructive"><Trash2 className="size-3.5" /></Button>}
+                render={<Button variant="destructive" className={"cursor-pointer"} ><Trash2 className="size-3.5" /></Button>}
             />
             <AlertDialogContent size="sm">
                 <AlertDialogHeader>

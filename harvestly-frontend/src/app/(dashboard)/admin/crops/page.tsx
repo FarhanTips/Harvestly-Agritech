@@ -1,13 +1,13 @@
 
 
-import { CalendarDays, Pencil, ShieldCheck, Sprout } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CalendarDays, ShieldCheck, Sprout } from "lucide-react";
 import { getAllCrops } from "@/lib/api/crops";
 import { getSession } from "@/lib/core/server";
 import { CropType } from "@/lib/types/cropType";
 import { AddCropsDialog } from "./_components/addCropsDialog";
 import { CropStatusSwitch } from "./_components/crop-status-switch";
 import { DeleteCroptDialog } from "./_components/deleteCropDialog";
+import { EditCropDialog } from "./_components/editCropDialog";
 
 const categoryStyles: Record<string, string> = {
     Fruit: "border-orange-200 bg-orange-50 text-orange-700",
@@ -87,10 +87,13 @@ const CcropsPage = async () => {
                                         className="transition-colors even:bg-emerald-50/25 hover:bg-emerald-50/70"
                                     >
                                         <td className="px-4 py-3">
-                                            <img
-                                                src={crop.cropImage}
-                                                alt={crop.name}
-                                                className="size-12 rounded-xl border border-emerald-100 bg-stone-100 object-cover ring-2 ring-emerald-50"
+                                            <div
+                                                role="img"
+                                                aria-label={crop.name}
+                                                className="size-12 rounded-xl border border-emerald-100 bg-stone-100 bg-cover bg-center ring-2 ring-emerald-50"
+                                                style={{
+                                                    backgroundImage: `url("${crop.cropImage}")`,
+                                                }}
                                             />
                                         </td>
                                         <td className="px-4 py-3 font-bold text-stone-900">
@@ -114,15 +117,9 @@ const CcropsPage = async () => {
                                         </td>
                                         <td className="px-4 py-3">
                                             <div className="flex items-center justify-end gap-2">
-                                                <Button
-                                                    type="button"
-                                                    variant="outline"
-                                                    size="icon-sm"
-                                                    className="cursor-pointer rounded-lg border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:text-emerald-800"
-                                                    aria-label={`Edit ${crop.name}`}
-                                                >
-                                                    <Pencil className="size-4" />
-                                                </Button>
+
+                                                <EditCropDialog crop={crop}></EditCropDialog>
+
                                                 <DeleteCroptDialog cropId={crop._id}></DeleteCroptDialog>
                                             </div>
                                         </td>
@@ -143,10 +140,13 @@ const CcropsPage = async () => {
                                     }`}
                             >
                                 <div className="flex items-center gap-3 p-4">
-                                    <img
-                                        src={crop.cropImage}
-                                        alt={crop.name}
-                                        className="size-14 shrink-0 rounded-xl border border-emerald-100 bg-stone-100 object-cover ring-2 ring-emerald-50"
+                                    <div
+                                        role="img"
+                                        aria-label={crop.name}
+                                        className="size-14 shrink-0 rounded-xl border border-emerald-100 bg-stone-100 bg-cover bg-center ring-2 ring-emerald-50"
+                                        style={{
+                                            backgroundImage: `url("${crop.cropImage}")`,
+                                        }}
                                     />
                                     <div className="min-w-0 flex-1">
                                         <h2 className="truncate text-sm font-bold text-stone-900">
@@ -175,15 +175,8 @@ const CcropsPage = async () => {
                                     <CropStatusSwitch crop={crop} />
 
                                     <div className="flex items-center gap-2">
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            size="icon-sm"
-                                            className="cursor-pointer rounded-lg border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:text-emerald-800"
-                                            aria-label={`Edit ${crop.name}`}
-                                        >
-                                            <Pencil className="size-4" />
-                                        </Button>
+
+                                        <EditCropDialog crop={crop}></EditCropDialog>
                                         <DeleteCroptDialog cropId={crop._id}></DeleteCroptDialog>
                                     </div>
                                 </div>

@@ -27,3 +27,12 @@ export const deleteCrop = async (cropId: string) => {
 
     return res;
 };
+
+
+export const updateCrop = async (cropId: string, updatedCrop: Record<string, string>) => {
+
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/crops/update-crop/${cropId}`;
+    const res = await authMutate(api, "PATCH", updatedCrop);
+
+    return res;
+};
