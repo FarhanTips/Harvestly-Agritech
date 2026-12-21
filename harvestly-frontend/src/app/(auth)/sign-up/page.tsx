@@ -168,7 +168,7 @@ export default function SignUpPage() {
                     Create your account
                 </h2>
                 <p className="mt-2 max-w-md text-xs leading-relaxed text-stone-500 sm:text-sm">
-                    A few details and you&apos;re ready to rent or list gear.
+                   Just a few details to connect with farmers and bring the next harvest closer to home
                 </p>
             </div>
 

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { House, Menu, X, Sprout, Leaf } from "lucide-react";
+import { House, Menu, X, Leaf, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/logo.png";
 import UserInfo from "./userInfo";
@@ -33,7 +33,7 @@ const NavBar = () => {
         {
             href: "/about",
             label: "About",
-            icon: Sprout,
+            icon: Info,
             active: pathname === "/about",
         },
     ];
