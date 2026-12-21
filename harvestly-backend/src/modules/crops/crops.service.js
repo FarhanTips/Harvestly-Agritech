@@ -32,3 +32,16 @@ export const deleteCropService = async (id) => {
     const result = await cropsCollection.deleteOne({_id: new ObjectId(id)});
     return result;
 }
+
+
+export const updateCropService = async (id, body) => {
+    
+    const result = await cropsCollection.updateOne(
+        { _id: new ObjectId(id) },
+        {
+            $set: body
+        }
+    );
+    return result;
+
+}
