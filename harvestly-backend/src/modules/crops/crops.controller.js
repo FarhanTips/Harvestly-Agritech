@@ -1,6 +1,6 @@
 
 
-import { createCropService, getAllCropsService } from "./crops.service.js";
+import { createCropService, getAllCropsService, updateCropStatusService } from "./crops.service.js";
 
 
 export const createCropController = async (req, res) => {
@@ -11,6 +11,11 @@ export const createCropController = async (req, res) => {
 
 export const getAllCropsController = async (req, res) => {
     const result = await getAllCropsService(req.body);
+    res.send(result);
+}
+
+export const updateCropStatusController = async (req, res) => {
+    const result = await updateCropStatusService(req.params.id, req.body);
     res.send(result);
 }
 
