@@ -1,6 +1,6 @@
 
 
-export interface CreateCropInput {
+export interface CreateCropInputType {
     name: string;
     category: string;
     cropImage: string;
@@ -11,6 +11,6 @@ export interface CreateCropInput {
 }
 
 
-export interface Crop extends CreateCropInput {
+export interface CropType extends CreateCropInputType {
     _id: string;
 }

@@ -7,10 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "@/components/ui/select";
 import { ChangeEvent, SyntheticEvent, useState } from "react";
-import { Check, ImagePlus, Upload } from "lucide-react";
+import { Check, ImagePlus, PlusCircle, Upload } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { createCrop } from "@/lib/actions/crops";
-import { CreateCropInput } from "@/lib/types/cropType";
+import { CreateCropInputType } from "@/lib/types/cropType";
+import { useRouter } from "next/navigation";
+
 
 
 
@@ -18,6 +20,7 @@ const inputClassName =
     "h-10 w-full min-w-0 rounded-xl border-stone-200 bg-stone-50/60 px-3.5 text-sm text-stone-900 shadow-none transition-colors placeholder:text-stone-400 focus-visible:border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-100 sm:h-11 sm:text-sm";
 
 export function AddCropsDialog() {
+    const router = useRouter()
 
     const [open, setOpen] = useState(false);
 
@@ -87,7 +90,7 @@ export function AddCropsDialog() {
                     cropImage: imageUrl,
                     isActive: true,
                     createdAt: new Date(),
-                } as CreateCropInput);
+                } as CreateCropInputType);
 
 
                 console.log("result of create crop", createCropResult);
@@ -98,6 +101,7 @@ export function AddCropsDialog() {
                         type: "success",
                         description: "Crop added successfully!",
                     });
+                    router.refresh();
 
                 }
                 else {
@@ -133,6 +137,7 @@ export function AddCropsDialog() {
             <DialogTrigger
                 render={
                     <Button className="h-10 cursor-pointer gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white shadow-lg shadow-emerald-600/25 hover:bg-emerald-700 sm:h-11 sm:text-sm">
+                        <PlusCircle className="size-4" aria-hidden="true" />
                         Add Crop
                     </Button>
                 }

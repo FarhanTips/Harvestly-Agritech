@@ -6,9 +6,9 @@ import { DashboardSidebar } from "./_components/dashboard-sidebar"
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <SidebarProvider>
+    <SidebarProvider className="min-h-0 flex-1">
       <DashboardSidebar></DashboardSidebar>
-      <main>
+      <main className="min-w-0 flex-1">
         <SidebarTrigger />
         {children}
       </main>
