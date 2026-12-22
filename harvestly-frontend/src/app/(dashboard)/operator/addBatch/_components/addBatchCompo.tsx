@@ -81,6 +81,10 @@ const AddBatchCompo = ({ allCropsThreeFields }: { allCropsThreeFields: CropThree
             }
 
             const formData = new FormData(form);
+            const [cropId, cropName, category] = (
+                formData.get("cropId") as string
+            ).split("|");
+
             const newBatch = {
                 ...Object.fromEntries(formData),
                 totalKg: Number(formData.get("totalKg")),
@@ -88,6 +92,9 @@ const AddBatchCompo = ({ allCropsThreeFields }: { allCropsThreeFields: CropThree
                 pricePerKg: Number(formData.get("pricePerKg")),
                 minOrderKg: Number(formData.get("minOrderKg")),
                 deliveryCharge: Number(formData.get("deliveryCharge")),
+                cropId, 
+                cropName, 
+                category,
                 status: "open",
                 image: result.data.url,
                 createdAt: new Date(),
@@ -168,7 +175,8 @@ const AddBatchCompo = ({ allCropsThreeFields }: { allCropsThreeFields: CropThree
                                             Choose a crop
                                         </option>
                                         {allCropsThreeFields.map((crop) => (
-                                            <option key={crop._id} value={crop._id}>
+                                            <option key={crop._id}
+                                                value={`${crop._id}|${crop.name}|${crop.category}`}>
                                                 {crop.name} ({crop.category})
                                             </option>
                                         ))}

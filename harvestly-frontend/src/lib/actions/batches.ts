@@ -12,3 +12,13 @@ export const createBatch = async (newBatch: CreateBatchInputType) => {
     return res;
 };
 
+
+export const deleteBatch = async (batchId: string) => {
+
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/batches/delete-batch/${batchId}`;
+    const res = await authMutate(api, "DELETE");
+
+    return res;
+};
+
+

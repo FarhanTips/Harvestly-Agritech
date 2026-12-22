@@ -1,0 +1,10 @@
+
+
+import { authFetch } from "../core/server";
+
+export const getMyAllBatches = async () => {
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/batches/my-all-batches`;
+    const res = await authFetch(api);
+    return res;
+};
+
