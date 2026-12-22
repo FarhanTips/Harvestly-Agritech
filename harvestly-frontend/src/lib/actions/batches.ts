@@ -22,3 +22,12 @@ export const deleteBatch = async (batchId: string) => {
 };
 
 
+export const updateBatchStatus = async (batchId: string, status: string) => {
+
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/batches/update-batch-status/${batchId}`;
+    const res = await authMutate(api, "PATCH", {status});
+
+    return res;
+};
+
+

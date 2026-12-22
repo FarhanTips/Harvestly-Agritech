@@ -1,12 +1,14 @@
 
 
 import Link from "next/link";
-import { Ban, CalendarDays, ClipboardList, Package, Pencil, PlusCircle, Store, Trash2, Truck, } from "lucide-react";
+import {CalendarDays,ClipboardList,Package,Pencil,PlusCircle,Store,} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getMyAllBatches } from "@/lib/api/batches";
 import { getSession } from "@/lib/core/server";
 import { BatchType } from "@/lib/types/batchType";
 import { DeleteBatchDialog } from "./_components/deleteBatchDialog";
+import { UpdateBatchStatusDialog } from "./_components/updateBatchStatusDialog";
+
 
 const categoryStyles: Record<string, string> = {
     Fruit: "border-orange-200 bg-orange-50 text-orange-700",
@@ -49,6 +51,51 @@ const statusMeta: Record<
         border: "border-t-rose-400",
         footer: "border-rose-100 bg-rose-50/35",
     },
+};
+
+const BatchActions = ({ batch }: { batch: BatchType }) => {
+    if (batch.status === "cancelled" || batch.status === "delivered") {
+        return null;
+    }
+
+    if (batch.status === "dispatched") {
+        return (
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+
+                <UpdateBatchStatusDialog batch={batch} action="delivered"></UpdateBatchStatusDialog>
+
+            </div>
+        );
+    }
+
+    return (
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+            <Button
+                type="button"
+                variant="outline"
+                size="xs"
+                className="cursor-pointer rounded-lg border-stone-200 bg-white text-stone-700 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+            >
+                <ClipboardList className="size-3.5" />
+                Orders
+            </Button>
+            <Button
+                type="button"
+                variant="outline"
+                size="icon-xs"
+                className="cursor-pointer rounded-lg border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                aria-label={`Edit ${batch.title}`}
+            >
+                <Pencil className="size-3.5" />
+            </Button>
+
+            <UpdateBatchStatusDialog batch={batch} action="dispatched"></UpdateBatchStatusDialog>
+
+            <UpdateBatchStatusDialog batch={batch} action="cancelled"></UpdateBatchStatusDialog>
+
+            <DeleteBatchDialog batchId={batch._id}></DeleteBatchDialog>
+        </div>
+    );
 };
 
 const MyBatchesPage = async () => {
@@ -166,46 +213,7 @@ const MyBatchesPage = async () => {
                                                 </span>
                                             </td>
                                             <td className="px-4 py-3">
-                                                <div className="flex flex-wrap items-center justify-end gap-1.5">
-                                                    <Button
-                                                        type="button"
-                                                        variant="outline"
-                                                        size="xs"
-                                                        className="cursor-pointer rounded-lg border-stone-200 bg-white text-stone-700 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
-                                                    >
-                                                        <ClipboardList className="size-3.5" />
-                                                        Orders
-                                                    </Button>
-                                                    <Button
-                                                        type="button"
-                                                        variant="outline"
-                                                        size="icon-xs"
-                                                        className="cursor-pointer rounded-lg border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                                                        aria-label={`Edit ${batch.title}`}
-                                                    >
-                                                        <Pencil className="size-3.5" />
-                                                    </Button>
-                                                    <Button
-                                                        type="button"
-                                                        variant="outline"
-                                                        size="xs"
-                                                        className="cursor-pointer rounded-lg border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100"
-                                                    >
-                                                        <Truck className="size-3.5" />
-                                                        Dispatch
-                                                    </Button>
-                                                    <Button
-                                                        type="button"
-                                                        variant="outline"
-                                                        size="xs"
-                                                        className="cursor-pointer rounded-lg border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100"
-                                                    >
-                                                        <Ban className="size-3.5" />
-                                                        Cancel
-                                                    </Button>
-
-                                                    <DeleteBatchDialog batchId={batch._id}></DeleteBatchDialog>
-                                                </div>
+                                                <BatchActions batch={batch} />
                                             </td>
                                         </tr>
                                     );
@@ -272,46 +280,7 @@ const MyBatchesPage = async () => {
                                     </div>
 
                                     <div className={`border-t px-4 py-3 ${status.footer}`}>
-                                        <div className="flex flex-wrap items-center justify-end gap-1.5">
-                                            <Button
-                                                type="button"
-                                                variant="outline"
-                                                size="xs"
-                                                className="cursor-pointer rounded-lg border-stone-200 bg-white text-stone-700 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
-                                            >
-                                                <ClipboardList className="size-3.5" />
-                                                Orders
-                                            </Button>
-                                            <Button
-                                                type="button"
-                                                variant="outline"
-                                                size="icon-xs"
-                                                className="cursor-pointer rounded-lg border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                                                aria-label={`Edit ${batch.title}`}
-                                            >
-                                                <Pencil className="size-3.5" />
-                                            </Button>
-                                            <Button
-                                                type="button"
-                                                variant="outline"
-                                                size="xs"
-                                                className="cursor-pointer rounded-lg border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100"
-                                            >
-                                                <Truck className="size-3.5" />
-                                                Dispatch
-                                            </Button>
-                                            <Button
-                                                type="button"
-                                                variant="outline"
-                                                size="xs"
-                                                className="cursor-pointer rounded-lg border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100"
-                                            >
-                                                <Ban className="size-3.5" />
-                                                Cancel
-                                            </Button>
-
-                                            <DeleteBatchDialog batchId={batch._id}></DeleteBatchDialog>
-                                        </div>
+                                        <BatchActions batch={batch} />
                                     </div>
                                 </article>
                             );
@@ -324,7 +293,4 @@ const MyBatchesPage = async () => {
 };
 
 export default MyBatchesPage;
-
-
-
 
