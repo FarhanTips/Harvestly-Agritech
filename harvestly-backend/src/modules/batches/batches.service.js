@@ -22,5 +22,28 @@ export const deleteBatchService = async (id) => {
 }
 
 
+export const updateBatchStatusService = async (id, body) => {
+
+    if (body.status === "cancelled" || body.status === "dispatched") {
+        const result = await batchesCollection.updateOne(
+            { _id: new ObjectId(id), status: "open" },
+            {
+                $set: { status: body.status }
+            }
+        );
+        return result;
+    }
+    if (body.status === "delivered") {
+        const result = await batchesCollection.updateOne(
+            { _id: new ObjectId(id), status: "dispatched" },
+            {
+                $set: { status: "delivered" }
+            }
+        );
+        return result;
+    }
+    return {msg: "Invalid status request"}
+
+}
 
 

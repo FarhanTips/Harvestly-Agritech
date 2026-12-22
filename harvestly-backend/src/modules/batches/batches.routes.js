@@ -2,7 +2,7 @@
 
 
 import { Router } from "express";
-import { createBatchController, deleteBatchController, getMyAllBatchesController } from "./batches.controller.js";
+import { createBatchController, deleteBatchController, getMyAllBatchesController, updateBatchStatusController } from "./batches.controller.js";
 
 
 export const batchRouter = Router();
@@ -12,4 +12,5 @@ export const batchRouter = Router();
 batchRouter.post("/add-batch", createBatchController);
 batchRouter.get("/my-all-batches", getMyAllBatchesController);
 batchRouter.delete("/delete-batch/:id", deleteBatchController);
+batchRouter.patch("/update-batch-status/:id", updateBatchStatusController);
 
