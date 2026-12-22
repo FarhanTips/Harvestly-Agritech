@@ -14,3 +14,13 @@ export interface CreateCropInputType {
 export interface CropType extends CreateCropInputType {
     _id: string;
 }
+
+
+export interface CropThreeFieldsType {
+    _id: string;
+    name: string;
+    category: string;
+}
+
+
+

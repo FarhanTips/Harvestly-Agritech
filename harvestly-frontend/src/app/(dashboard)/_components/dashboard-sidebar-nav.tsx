@@ -17,10 +17,10 @@ const menuItemsByRole = {
         { name: "Favorites", url: "/customer/favorites", icon: Bookmark },
         { name: "Profile", url: "/profile", icon: User },
     ],
-    owner: [
-        { name: "Add Equipment", url: "/owner/addEquipment", icon: PlusCircle },
-        { name: "My Equipment", url: "/owner/myEquipment", icon: Package },
-        { name: "My Equipment Rental", url: "/owner/myEquipmentRental", icon: ClipboardList },
+    operator: [
+        { name: "Add Batch", url: "/operator/addBatch", icon: PlusCircle },
+        { name: "My Batches", url: "/operator/my-batches", icon: Package },
+        { name: "My Equipment Rental", url: "/operator/myEquipmentRental", icon: ClipboardList },
         { name: "My Profile", url: "/profile", icon: User },
     ],
     admin: [
