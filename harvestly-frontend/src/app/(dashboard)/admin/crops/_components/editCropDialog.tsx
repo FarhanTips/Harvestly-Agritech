@@ -95,6 +95,8 @@ export function EditCropDialog({ crop }: { crop: CropType }) {
                     type: "success",
                     description: "Update Successful!",
                 });
+                setPhoto(null);
+                setPreview(imageUrl);
                 router.refresh();
             }
             else {
