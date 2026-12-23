@@ -27,3 +27,20 @@ export interface BatchType extends Omit<CreateBatchInputType, "createdAt"> {
     createdAt: string;
 }
 
+
+
+export interface UpdateBatchInputType {
+    title: string;
+    description: string;
+    district: string;
+    harvestDate: string;
+    totalKg: number;
+    availableKg: number;
+    pricePerKg: number;
+    minOrderKg: number;
+    deliveryCharge: number;
+    image: string;
+}
+
+
+

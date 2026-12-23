@@ -272,8 +272,8 @@ const AddBatchCompo = ({ allCropsThreeFields }: { allCropsThreeFields: CropThree
                                         id="totalKg"
                                         name="totalKg"
                                         type="number"
-                                        min={0.01}
-                                        step="0.01"
+                                        min={1}
+                                        step="0.5"
                                         placeholder="e.g. 500"
                                         required
                                         className={inputClass}

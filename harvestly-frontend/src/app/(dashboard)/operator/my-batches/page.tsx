@@ -1,13 +1,14 @@
 
 
 import Link from "next/link";
-import {CalendarDays,ClipboardList,Package,Pencil,PlusCircle,Store,} from "lucide-react";
+import {CalendarDays,ClipboardList,Package,PlusCircle,Store,} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getMyAllBatches } from "@/lib/api/batches";
 import { getSession } from "@/lib/core/server";
 import { BatchType } from "@/lib/types/batchType";
 import { DeleteBatchDialog } from "./_components/deleteBatchDialog";
 import { UpdateBatchStatusDialog } from "./_components/updateBatchStatusDialog";
+import { EditBatchDialog } from "./_components/editBatchDialog";
 
 
 const categoryStyles: Record<string, string> = {
@@ -79,15 +80,8 @@ const BatchActions = ({ batch }: { batch: BatchType }) => {
                 <ClipboardList className="size-3.5" />
                 Orders
             </Button>
-            <Button
-                type="button"
-                variant="outline"
-                size="icon-xs"
-                className="cursor-pointer rounded-lg border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                aria-label={`Edit ${batch.title}`}
-            >
-                <Pencil className="size-3.5" />
-            </Button>
+
+            <EditBatchDialog batch={batch}></EditBatchDialog>
 
             <UpdateBatchStatusDialog batch={batch} action="dispatched"></UpdateBatchStatusDialog>
 
