@@ -1,6 +1,6 @@
 
 
-import { createBatchService, deleteBatchService, getMyAllBatchesService, updateBatchStatusService } from "./batches.service.js";
+import { createBatchService, deleteBatchService, getMyAllBatchesService, updateBatchService, updateBatchStatusService } from "./batches.service.js";
 
 
 export const createBatchController = async (req, res) => {
@@ -23,6 +23,11 @@ export const deleteBatchController = async (req, res) => {
 
 export const updateBatchStatusController = async (req, res) => {
     const result = await updateBatchStatusService(req.params.id, req.body);
+    res.send(result);
+}
+
+export const updateBatchController = async (req, res) => {
+    const result = await updateBatchService(req.params.id, req.body);
     res.send(result);
 }
 

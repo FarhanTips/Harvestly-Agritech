@@ -42,7 +42,20 @@ export const updateBatchStatusService = async (id, body) => {
         );
         return result;
     }
-    return {msg: "Invalid status request"}
+    return { msg: "Invalid status request" }
+
+}
+
+
+export const updateBatchService = async (id, body) => {
+
+    const result = await batchesCollection.updateOne(
+        { _id: new ObjectId(id), status: "open" },
+        {
+            $set: body
+        }
+    );
+    return result;
 
 }
 
