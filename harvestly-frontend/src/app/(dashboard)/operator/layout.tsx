@@ -1,9 +1,15 @@
 
 
 import { requireRole } from "@/lib/core/server";
+import { redirect } from "next/navigation";
 
 const OperatorLayout = async ({ children }: { children: React.ReactNode }) => {
-    await requireRole("operator");
+    const session = await requireRole("operator");
+
+    if (!session.user.isVerified) {
+        redirect("/verification-pending");
+    }
+
     return children;
 };
 
