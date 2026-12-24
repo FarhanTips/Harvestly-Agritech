@@ -3,6 +3,8 @@
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { jwt } from "better-auth/plugins";
+
 
 const client = new MongoClient(process.env.MONGODB_URL as string);
 const db = client.db("Harvestly");
@@ -58,6 +60,13 @@ export const auth = betterAuth({
             },
         }
     },
+    plugins: [
+        jwt({
+            jwt: {
+                expirationTime: "2m",
+            },
+        }),
+    ],
     database: mongodbAdapter(db, {
         client,
     }),
