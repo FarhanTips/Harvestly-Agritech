@@ -10,23 +10,23 @@ export const createBatchService = async (newBatch) => {
 }
 
 
-export const getMyAllBatchesService = async () => {
-    const result = await batchesCollection.find().toArray();
+export const getMyAllBatchesService = async (operatorEmail) => {
+    const result = await batchesCollection.find({ operatorEmail: operatorEmail }).toArray();
     return result;
 }
 
 
-export const deleteBatchService = async (id) => {
-    const result = await batchesCollection.deleteOne({ _id: new ObjectId(id) });
+export const deleteBatchService = async (id, operatorEmail) => {
+    const result = await batchesCollection.deleteOne({ _id: new ObjectId(id), operatorEmail: operatorEmail });
     return result;
 }
 
 
-export const updateBatchStatusService = async (id, body) => {
+export const updateBatchStatusService = async (id, body, operatorEmail) => {
 
     if (body.status === "cancelled" || body.status === "dispatched") {
         const result = await batchesCollection.updateOne(
-            { _id: new ObjectId(id), status: "open" },
+            { _id: new ObjectId(id), status: "open", operatorEmail: operatorEmail },
             {
                 $set: { status: body.status }
             }
@@ -35,7 +35,11 @@ export const updateBatchStatusService = async (id, body) => {
     }
     if (body.status === "delivered") {
         const result = await batchesCollection.updateOne(
-            { _id: new ObjectId(id), status: "dispatched" },
+            {
+                _id: new ObjectId(id),
+                status: "dispatched",
+                operatorEmail: operatorEmail
+            },
             {
                 $set: { status: "delivered" }
             }
@@ -47,12 +51,27 @@ export const updateBatchStatusService = async (id, body) => {
 }
 
 
-export const updateBatchService = async (id, body) => {
+export const updateBatchService = async (id, body, operatorEmail) => {
 
     const result = await batchesCollection.updateOne(
-        { _id: new ObjectId(id), status: "open" },
         {
-            $set: body
+            _id: new ObjectId(id),
+            status: "open",
+            operatorEmail: operatorEmail
+        },
+        {
+            $set: {
+                title: body.title,
+                description: body.description,
+                district: body.district,
+                harvestDate: body.harvestDate,
+                totalKg: body.totalKg,
+                availableKg: body.availableKg,
+                pricePerKg: body.pricePerKg,
+                minOrderKg: body.minOrderKg,
+                deliveryCharge: body.deliveryCharge,
+                image: body.image
+            }
         }
     );
     return result;

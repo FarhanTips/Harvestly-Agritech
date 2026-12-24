@@ -10,24 +10,24 @@ export const createBatchController = async (req, res) => {
 
 
 export const getMyAllBatchesController = async (req, res) => {
-    const result = await getMyAllBatchesService();
+    const result = await getMyAllBatchesService(req.user.email);
     res.send(result);
 }
 
 
 export const deleteBatchController = async (req, res) => {
-    const result = await deleteBatchService(req.params.id);
+    const result = await deleteBatchService(req.params.id, req.user.email);
     res.send(result);
 }
 
 
 export const updateBatchStatusController = async (req, res) => {
-    const result = await updateBatchStatusService(req.params.id, req.body);
+    const result = await updateBatchStatusService(req.params.id, req.body, req.user.email);
     res.send(result);
 }
 
 export const updateBatchController = async (req, res) => {
-    const result = await updateBatchService(req.params.id, req.body);
+    const result = await updateBatchService(req.params.id, req.body, req.user.email);
     res.send(result);
 }
 
