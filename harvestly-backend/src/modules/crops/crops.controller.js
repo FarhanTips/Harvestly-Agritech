@@ -15,6 +15,10 @@ export const getAllCropsController = async (req, res) => {
 }
 
 export const updateCropStatusController = async (req, res) => {
+    if (!req.body.isActive) {
+        return res.status(401).send({ msg: "Falsy request body" });
+    }
+
     const result = await updateCropStatusService(req.params.id, req.body);
     res.send(result);
 }
