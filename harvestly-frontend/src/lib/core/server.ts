@@ -1,6 +1,5 @@
 
 
-
 'use server';
 
 import { headers } from "next/headers";
@@ -24,26 +23,26 @@ export const requireRole = async (role: string) => {
 }
 
 
-// export const getJwtToken = async () => {
-//     const jwtToken = await auth.api.getToken({
-//         headers: await headers()
-//     });
+export const getJwtToken = async () => {
+    const jwtToken = await auth.api.getToken({
+        headers: await headers()
+    });
 
-//     if (!jwtToken?.token) {
-//         redirect("/unauthorized");
-//     }
+    if (!jwtToken?.token) {
+        redirect("/unauthorized");
+    }
 
-//     return jwtToken.token;
-// }
+    return jwtToken.token;
+}
 
 
 export const authMutate = async (api: string, method: string, data?: unknown) => {
-    // const token = await getJwtToken();
+    const token = await getJwtToken();
     const res = await fetch(api, {
         method: method,
         headers: {
             "Content-Type": "application/json",
-            // authorization: `Bearer ${token}`
+            authorization: `Bearer ${token}`
         },
         body: data ? JSON.stringify(data) : null,
     });
@@ -62,14 +61,14 @@ export const authMutate = async (api: string, method: string, data?: unknown) =>
 export const authFetch = async (api: string, isPrivate = true) => {
     let token: string | undefined;
 
-    // if (isPrivate) {
-    //     token = await getJwtToken();
-    // }
+    if (isPrivate) {
+        token = await getJwtToken();
+    }
 
     const res = await fetch(api, {
-        // headers: token
-        //     ? { authorization: `Bearer ${token}` }
-        //     : undefined
+        headers: token
+            ? { authorization: `Bearer ${token}` }
+            : undefined
     });
 
     if (res.status === 401 || res.status === 403) {
