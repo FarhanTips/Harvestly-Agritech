@@ -363,7 +363,7 @@ export default function SignUpPage() {
                                 name="phone"
                                 placeholder="01XXXXXXXXX"
                                 required
-                                pattern="01[3-9][0-9]{8}"
+                                pattern="01[1-9][0-9]{8}"
                                 minLength={11}
                                 maxLength={11}
                                 className={inputClassName}

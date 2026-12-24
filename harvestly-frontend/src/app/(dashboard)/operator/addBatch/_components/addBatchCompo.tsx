@@ -50,6 +50,7 @@ const AddBatchCompo = ({ allCropsThreeFields }: { allCropsThreeFields: CropThree
     const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
         const form = e.currentTarget;
+        const formData = new FormData(form);
 
         if (!image) {
             toast.add({
@@ -80,10 +81,22 @@ const AddBatchCompo = ({ allCropsThreeFields }: { allCropsThreeFields: CropThree
                 return;
             }
 
-            const formData = new FormData(form);
+
+            
             const [cropId, cropName, category] = (
                 formData.get("cropId") as string
             ).split("|");
+
+            const totalKg = Number(formData.get('totalKg'));
+            const minOrderKg = Number(formData.get('minOrderKg'));
+
+            if (minOrderKg > totalKg) {
+                toast.add({
+                    type: 'error',
+                    description: 'Min order cannot be greater than total kg'
+                });
+                return;
+            }
 
             const newBatch = {
                 ...Object.fromEntries(formData),
@@ -92,8 +105,8 @@ const AddBatchCompo = ({ allCropsThreeFields }: { allCropsThreeFields: CropThree
                 pricePerKg: Number(formData.get("pricePerKg")),
                 minOrderKg: Number(formData.get("minOrderKg")),
                 deliveryCharge: Number(formData.get("deliveryCharge")),
-                cropId, 
-                cropName, 
+                cropId,
+                cropName,
                 category,
                 status: "open",
                 image: result.data.url,
