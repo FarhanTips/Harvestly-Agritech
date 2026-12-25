@@ -15,8 +15,8 @@ export const getAllCropsController = async (req, res) => {
 }
 
 export const updateCropStatusController = async (req, res) => {
-    if (!req.body.isActive) {
-        return res.status(401).send({ msg: "Falsy request body" });
+    if (typeof req.body.isActive !== "boolean") {
+        return res.status(400).send({ msg: "Invalid isActive value" });
     }
 
     const result = await updateCropStatusService(req.params.id, req.body);

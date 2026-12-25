@@ -35,6 +35,6 @@ export const updateBatchController = async (req, res) => {
 
 // Admin
 export const getAllBatchesController = async (req, res) => {
-    const result = await getAllBatchesService();
+    const result = await getAllBatchesService(req.query.batchStatus);
     res.send(result);
 }
