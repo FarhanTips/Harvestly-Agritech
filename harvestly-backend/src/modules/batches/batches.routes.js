@@ -2,7 +2,7 @@
 
 
 import { Router } from "express";
-import { createBatchController, deleteBatchController, getAllBatchesController, getMyAllBatchesController, updateBatchController, updateBatchStatusController } from "./batches.controller.js";
+import { createBatchController, deleteBatchController, getAllBatchesController, getAllOpenBatchesController, getMyAllBatchesController, updateBatchController, updateBatchStatusController } from "./batches.controller.js";
 import { verifyToken } from "../../config/jwtTokenVerify.js";
 import { verifyAdmin, verifyOperator } from "../../config/verifyAcoountHolder.js";
 
@@ -23,4 +23,8 @@ batchRouter.patch("/update-batch/:id", verifyToken, verifyOperator, updateBatchC
 
 // Admin
 batchRouter.get("/all-batches", verifyToken, verifyAdmin, getAllBatchesController);
+
+
+// Public
+batchRouter.get("/all-open-batches", getAllOpenBatchesController);
 

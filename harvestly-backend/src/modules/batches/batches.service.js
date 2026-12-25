@@ -4,6 +4,8 @@ import { ObjectId } from "mongodb";
 import { batchesCollection } from "./batches.model.js";
 
 
+//  Operator
+
 export const createBatchService = async (newBatch) => {
     const result = await batchesCollection.insertOne(newBatch);
     return result;
@@ -80,7 +82,6 @@ export const updateBatchService = async (id, body, operatorEmail) => {
 
 
 
-
 // Admin
 export const getAllBatchesService = async (batchStatus) => {
     const query = (batchStatus && batchStatus !== "all")
@@ -90,4 +91,12 @@ export const getAllBatchesService = async (batchStatus) => {
     return result;
 }
 
+
+
+// Operator
+export const getAllOpenBatchesService = async (batchStatus) => {
+
+    const result = await batchesCollection.find({status: "open"}).toArray();
+    return result;
+}
 
