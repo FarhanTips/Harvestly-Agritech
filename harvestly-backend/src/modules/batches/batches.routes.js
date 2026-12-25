@@ -2,9 +2,9 @@
 
 
 import { Router } from "express";
-import { createBatchController, deleteBatchController, getMyAllBatchesController, updateBatchController, updateBatchStatusController } from "./batches.controller.js";
+import { createBatchController, deleteBatchController, getAllBatchesController, getMyAllBatchesController, updateBatchController, updateBatchStatusController } from "./batches.controller.js";
 import { verifyToken } from "../../config/jwtTokenVerify.js";
-import { verifyOperator } from "../../config/verifyAcoountHolder.js";
+import { verifyAdmin, verifyOperator } from "../../config/verifyAcoountHolder.js";
 
 
 export const batchRouter = Router();
@@ -19,4 +19,8 @@ batchRouter.delete("/delete-batch/:id", verifyToken, verifyOperator, deleteBatch
 batchRouter.patch("/update-batch-status/:id", verifyToken, verifyOperator, updateBatchStatusController);
 
 batchRouter.patch("/update-batch/:id", verifyToken, verifyOperator, updateBatchController);
+
+
+// Admin
+batchRouter.get("/all-batches", verifyToken, verifyAdmin, getAllBatchesController);
 

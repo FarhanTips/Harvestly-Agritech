@@ -79,3 +79,12 @@ export const updateBatchService = async (id, body, operatorEmail) => {
 }
 
 
+
+
+// Admin
+export const getAllBatchesService = async (operatorEmail) => {
+    const result = await batchesCollection.find().toArray();
+    return result;
+}
+
+
