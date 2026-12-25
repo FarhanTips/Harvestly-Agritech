@@ -25,7 +25,7 @@ const menuItemsByRole = {
     ],
     admin: [
         { name: "Manage Crops", url: "/admin/crops", icon: Sprout },
-        { name: "All Equipment", url: "/admin/allEquipments", icon: Package },
+        { name: "All Batches", url: "/admin/all-batches", icon: Package },
         { name: "All Rentals", url: "/admin/allRentals", icon: ClipboardList },
         { name: "My Profile", url: "/profile", icon: User },
     ],

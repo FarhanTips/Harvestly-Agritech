@@ -1,7 +1,7 @@
 
 
 import Link from "next/link";
-import {CalendarDays,ClipboardList,Package,PlusCircle,Store,} from "lucide-react";
+import { CalendarDays, ClipboardList, Package, PlusCircle, Store, } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getMyAllBatches } from "@/lib/api/batches";
 import { getSession } from "@/lib/core/server";
@@ -9,50 +9,9 @@ import { BatchType } from "@/lib/types/batchType";
 import { DeleteBatchDialog } from "./_components/deleteBatchDialog";
 import { UpdateBatchStatusDialog } from "./_components/updateBatchStatusDialog";
 import { EditBatchDialog } from "./_components/editBatchDialog";
+import { categoryStyles, statusMeta } from "../../_components/shared/batch-styles";
 
 
-const categoryStyles: Record<string, string> = {
-    Fruit: "border-orange-200 bg-orange-50 text-orange-700",
-    Vegetable: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    "Rice & Grain": "border-amber-200 bg-amber-50 text-amber-700",
-    Fish: "border-sky-200 bg-sky-50 text-sky-700",
-    "Honey & Dairy": "border-yellow-200 bg-yellow-50 text-yellow-700",
-    Spice: "border-rose-200 bg-rose-50 text-rose-700",
-};
-
-const statusMeta: Record<
-    BatchType["status"],
-    { label: string; badge: string; dot: string; border: string; footer: string }
-> = {
-    open: {
-        label: "Open",
-        badge: "border-emerald-200 bg-emerald-50 text-emerald-700",
-        dot: "bg-emerald-500",
-        border: "border-t-emerald-500",
-        footer: "border-emerald-100 bg-emerald-50/40",
-    },
-    dispatched: {
-        label: "Dispatched",
-        badge: "border-sky-200 bg-sky-50 text-sky-700",
-        dot: "bg-sky-500",
-        border: "border-t-sky-500",
-        footer: "border-sky-100 bg-sky-50/40",
-    },
-    delivered: {
-        label: "Delivered",
-        badge: "border-teal-200 bg-teal-50 text-teal-700",
-        dot: "bg-teal-500",
-        border: "border-t-teal-500",
-        footer: "border-teal-100 bg-teal-50/40",
-    },
-    cancelled: {
-        label: "Cancelled",
-        badge: "border-rose-200 bg-rose-50 text-rose-700",
-        dot: "bg-rose-500",
-        border: "border-t-rose-400",
-        footer: "border-rose-100 bg-rose-50/35",
-    },
-};
 
 const BatchActions = ({ batch }: { batch: BatchType }) => {
     if (batch.status === "cancelled" || batch.status === "delivered") {
@@ -203,7 +162,7 @@ const MyBatchesPage = async () => {
                                                     className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${status.badge}`}
                                                 >
                                                     <span className={`size-1.5 rounded-full ${status.dot}`} />
-                                                    {status.label}
+                                                    {batch.status}
                                                 </span>
                                             </td>
                                             <td className="px-4 py-3">
@@ -243,7 +202,7 @@ const MyBatchesPage = async () => {
                                                     className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${status.badge}`}
                                                 >
                                                     <span className={`size-1.5 rounded-full ${status.dot}`} />
-                                                    {status.label}
+                                                    {batch.status}
                                                 </span>
                                             </div>
                                             <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
