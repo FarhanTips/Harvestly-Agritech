@@ -15,3 +15,12 @@ export const getAllBatches = async (query: string) => {
     return res;
 };
 
+
+export const getAllOpenBatches = async (query?: string) => {
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/batches/all-open-batches?${query}`;
+    const res = await authFetch(api);
+    return res;
+};
+
+
+
