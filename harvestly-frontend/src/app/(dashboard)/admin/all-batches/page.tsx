@@ -4,11 +4,22 @@ import { CalendarDays, Package, ShieldCheck } from "lucide-react";
 import { getAllBatches } from "@/lib/api/batches";
 import { BatchType } from "@/lib/types/batchType";
 import { categoryStyles, statusMeta } from "../../_components/shared/batch-styles";
+import { StatusFilter } from "./_components/status-filter";
 
 
+interface AllBatchesPageProps {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
 
-const AllBatchesPage = async () => {
-    const allBatches: BatchType[] = await getAllBatches();
+
+const AllBatchesPage = async ({ searchParams }: AllBatchesPageProps) => {
+    const queryObject = await searchParams;
+    // console.log("deko",queryObject);
+    const query = new URLSearchParams(queryObject as Record<string, string>).toString();
+    // console.log("query from searchParams", query);
+
+
+    const allBatches: BatchType[] = await getAllBatches(query);
     const userRole = "admin";
 
     return (
@@ -22,13 +33,17 @@ const AllBatchesPage = async () => {
             </div>
 
             {/* Header */}
-            <div className="pb-8">
-                <h1 className="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
-                    All Batches
-                </h1>
-                <p className="text-xs text-stone-500 sm:text-sm">
-                    {allBatches.length} {allBatches.length === 1 ? "batch" : "batches"} listed
-                </p>
+            <div className="flex flex-col gap-3 pb-8 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h1 className="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
+                        All Batches
+                    </h1>
+                    <p className="text-xs text-stone-500 sm:text-sm">
+                        {allBatches.length} {allBatches.length === 1 ? "batch" : "batches"} listed
+                    </p>
+                </div>
+
+                <StatusFilter />
             </div>
 
             {allBatches.length === 0 ? (

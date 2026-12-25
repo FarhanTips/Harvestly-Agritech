@@ -1,12 +1,10 @@
 
 
-
-
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bookmark, BriefcaseBusiness, ClipboardList, Package, PlusCircle, Sprout, User } from "lucide-react";
+import { Bookmark, BriefcaseBusiness, ClipboardList, Package, PlusCircle, Sprout, User, Users } from "lucide-react";
 
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
@@ -26,7 +24,7 @@ const menuItemsByRole = {
     admin: [
         { name: "Manage Crops", url: "/admin/crops", icon: Sprout },
         { name: "All Batches", url: "/admin/all-batches", icon: Package },
-        { name: "All Rentals", url: "/admin/allRentals", icon: ClipboardList },
+        { name: "Manage Users", url: "/admin/all-users", icon: Users },
         { name: "My Profile", url: "/profile", icon: User },
     ],
 };

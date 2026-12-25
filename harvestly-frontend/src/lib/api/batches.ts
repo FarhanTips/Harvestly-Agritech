@@ -9,8 +9,8 @@ export const getMyAllBatches = async () => {
 };
 
 
-export const getAllBatches = async () => {
-    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/batches/all-batches`;
+export const getAllBatches = async (query: string) => {
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/batches/all-batches?${query}`;
     const res = await authFetch(api);
     return res;
 };
