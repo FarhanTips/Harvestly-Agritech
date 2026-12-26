@@ -31,7 +31,7 @@ const BrowseBatches = async () => {
                 {/* Search & filters */}
                 <div className="mb-8 grid gap-3 rounded-2xl border border-emerald-200/80 bg-white p-3 shadow-sm shadow-emerald-900/5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_13rem_13rem]">
                     <SearchBatches />
-                    <DistrictFilter />
+                    <DistrictFilter allOpenBatches={allOpenBatches}/>
                     <CategoryFilter />
                 </div>
 

@@ -1,26 +1,26 @@
+
+
 "use client";
 
 import { Sprout } from "lucide-react";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "@/components/ui/select";
+import { useRouter } from "next/navigation";
 
-const categories = [
-    "Fruit",
-    "Vegetable",
-    "Rice & Grain",
-    "Fish",
-    "Honey & Dairy",
-    "Spice",
-];
+const categories = ["Fruit", "Vegetable", "Rice & Grain", "Fish", "Honey & Dairy", "Spice"];
 
 export function CategoryFilter() {
-    const handleCategoryChange = () => {
-        // TODO: implement category filter handling here later.
+    const router = useRouter();
+
+    const handleCategoryChange = (value: string | null) => {
+        if (value === null) return;
+
+        console.log("value of category filter", value);
+
+        const params = new URLSearchParams(window.location.search);
+
+        params.set("category", value);
+
+        router.push(`/browseBatches?${params.toString()}`);
     };
 
     return (
@@ -34,10 +34,15 @@ export function CategoryFilter() {
                         className="size-4 text-emerald-600"
                         aria-hidden="true"
                     />
-                    <SelectValue placeholder="All Categories" />
+                    <SelectValue placeholder="All Categories">
+                        {(value) => value === "all" ? "All Categories" : value}
+                    </SelectValue>
+
                 </SelectTrigger>
+
                 <SelectContent>
                     <SelectItem value="all">All Categories</SelectItem>
+
                     {categories.map((category) => (
                         <SelectItem key={category} value={category}>
                             {category}
@@ -48,3 +53,4 @@ export function CategoryFilter() {
         </div>
     );
 }
+
