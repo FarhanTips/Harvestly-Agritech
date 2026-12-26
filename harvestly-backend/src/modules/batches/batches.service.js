@@ -97,13 +97,14 @@ export const getAllBatchesService = async (batchStatus) => {
 export const getAllOpenBatchesService = async (reqQuery) => {
     // console.log("req.query", reqQuery);
     const query = { status: "open" };
+    let sortOption = {};
 
     if (reqQuery) {
-        if (reqQuery.district && reqQuery.district !== "all") {
+        if (reqQuery.district) {
             query.district = reqQuery.district;
         }
 
-        if (reqQuery.category && reqQuery.category !== "all") {
+        if (reqQuery.category) {
             query.category = reqQuery.category;
         }
 
@@ -115,9 +116,20 @@ export const getAllOpenBatchesService = async (reqQuery) => {
                 { farmName: { $regex: reqQuery.search, $options: "i" } },
             ];
         }
+
+        // sort 
+        if (reqQuery.sort) {
+            if (reqQuery.sort === "asc") {
+                sortOption = { pricePerKg: 1 };
+            }
+
+            if (reqQuery.sort === "desc") {
+                sortOption = { pricePerKg: -1 };
+            }
+        }
     }
 
-    const result = await batchesCollection.find(query).toArray();
+    const result = await batchesCollection.find(query).sort(sortOption).toArray();
     return result;
 }
 
