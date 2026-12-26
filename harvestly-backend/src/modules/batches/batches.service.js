@@ -93,7 +93,7 @@ export const getAllBatchesService = async (batchStatus) => {
 
 
 
-// Operator
+// Public
 export const getAllOpenBatchesService = async (reqQuery) => {
     // console.log("req.query", reqQuery);
     const query = { status: "open" };
@@ -103,7 +103,7 @@ export const getAllOpenBatchesService = async (reqQuery) => {
             query.district = reqQuery.district;
         }
 
-        if (reqQuery.category && reqQuery.category !=="all") {
+        if (reqQuery.category && reqQuery.category !== "all") {
             query.category = reqQuery.category;
         }
 
@@ -118,6 +118,16 @@ export const getAllOpenBatchesService = async (reqQuery) => {
     }
 
     const result = await batchesCollection.find(query).toArray();
+    return result;
+}
+
+
+export const getAllDistrictsOfAllOpenBatchesService = async () => {
+
+    const result = await batchesCollection.find(
+        { status: "open" },
+        { projection: { district: 1, _id: 0 } }
+    ).toArray();
     return result;
 }
 
