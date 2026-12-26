@@ -1,5 +1,6 @@
 
 
+import { ObjectId } from "mongodb";
 import { createBatchService, deleteBatchService, getAllBatchesService, getAllDistrictsOfAllOpenBatchesService, getAllOpenBatchesService, getBatchByIdService, getMyAllBatchesService, updateBatchService, updateBatchStatusService } from "./batches.service.js";
 
 
@@ -56,7 +57,14 @@ export const getAllDistrictsOfAllOpenBatchesController = async (req, res) => {
 
 
 export const getBatchByIdController = async (req, res) => {
+    if (!ObjectId.isValid(req.params.id)) {
+        return res.status(404).json(null);
+    }
     const result = await getBatchByIdService(req.params.id);
+    // console.log(result);
+    if (!result) {
+        return res.status(404).send(null);
+    }
     res.send(result);
 }
 
