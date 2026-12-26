@@ -123,7 +123,7 @@ const BatchesCard = ({ batch }: { batch: BatchType }) => {
                     </div>
 
                     <Link
-                        href={`/batches/${batch._id}`}
+                        href={`/browseBatches/${batch._id}`}
                         className="group/btn inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-emerald-800 shadow-sm transition-all hover:border-emerald-300 hover:bg-emerald-100 active:scale-95"
                     >
                         View Details
