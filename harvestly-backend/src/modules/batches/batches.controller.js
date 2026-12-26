@@ -1,6 +1,6 @@
 
 
-import { createBatchService, deleteBatchService, getAllBatchesService, getAllDistrictsOfAllOpenBatchesService, getAllOpenBatchesService, getMyAllBatchesService, updateBatchService, updateBatchStatusService } from "./batches.service.js";
+import { createBatchService, deleteBatchService, getAllBatchesService, getAllDistrictsOfAllOpenBatchesService, getAllOpenBatchesService, getBatchByIdService, getMyAllBatchesService, updateBatchService, updateBatchStatusService } from "./batches.service.js";
 
 
 // Operator
@@ -53,3 +53,10 @@ export const getAllDistrictsOfAllOpenBatchesController = async (req, res) => {
     const result = await getAllDistrictsOfAllOpenBatchesService();
     res.send(result);
 }
+
+
+export const getBatchByIdController = async (req, res) => {
+    const result = await getBatchByIdService(req.params.id);
+    res.send(result);
+}
+

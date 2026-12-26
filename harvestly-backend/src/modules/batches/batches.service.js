@@ -143,3 +143,11 @@ export const getAllDistrictsOfAllOpenBatchesService = async () => {
     return result;
 }
 
+
+
+export const getBatchByIdService = async (id) => {
+
+    const result = await batchesCollection.findOne({ status: "open", _id: new ObjectId(id) });
+    return result;
+}
+
