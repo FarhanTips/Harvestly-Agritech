@@ -1,13 +1,29 @@
+
+
 import { Package, Sprout } from "lucide-react";
 import BatchesCard from "@/components/batchesCard";
-import { getAllOpenBatches } from "@/lib/api/batches";
+import { getAllDistrictsofAllOpenBatches, getAllOpenBatches } from "@/lib/api/batches";
 import { BatchType } from "@/lib/types/batchType";
 import { CategoryFilter } from "./_components/category-filter";
 import { DistrictFilter } from "./_components/district-filter";
 import { SearchBatches } from "./_components/search-batches";
 
-const BrowseBatches = async () => {
-    const allOpenBatches: BatchType[] = await getAllOpenBatches();
+
+
+interface BrowseBatchesPageProps {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
+
+
+const BrowseBatchesPage = async ({ searchParams }: BrowseBatchesPageProps) => {
+    const queryObject = await searchParams;
+    // console.log("deko",queryObject);
+    const query = new URLSearchParams(queryObject as Record<string, string>).toString();
+    // console.log("query from searchParams", query);
+
+
+    const allOpenBatches: BatchType[] = await getAllOpenBatches(query);
+    const allDistrictsofAllOpenBatches: BatchType[] = await getAllDistrictsofAllOpenBatches();
 
     return (
         <main className="flex-1 bg-emerald-50/40 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.10),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(5,150,105,0.08),transparent_45%)]">
@@ -31,7 +47,7 @@ const BrowseBatches = async () => {
                 {/* Search & filters */}
                 <div className="mb-8 grid gap-3 rounded-2xl border border-emerald-200/80 bg-white p-3 shadow-sm shadow-emerald-900/5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_13rem_13rem]">
                     <SearchBatches />
-                    <DistrictFilter allOpenBatches={allOpenBatches}/>
+                    <DistrictFilter allDistrictsofAllOpenBatches={allDistrictsofAllOpenBatches} />
                     <CategoryFilter />
                 </div>
 
@@ -61,4 +77,4 @@ const BrowseBatches = async () => {
     );
 };
 
-export default BrowseBatches;
+export default BrowseBatchesPage;

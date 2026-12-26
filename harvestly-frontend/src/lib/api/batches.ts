@@ -23,4 +23,11 @@ export const getAllOpenBatches = async (query?: string) => {
 };
 
 
+export const getAllDistrictsofAllOpenBatches = async () => {
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/batches/all-districts-of-all-open-batches`;
+    const res = await authFetch(api);
+    return res;
+};
+
+
 

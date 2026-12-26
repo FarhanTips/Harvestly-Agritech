@@ -4,14 +4,17 @@
 
 import { MapPin } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "@/components/ui/select";
-import { BatchType } from "@/lib/types/batchType";
 import { useRouter } from "next/navigation";
 
 
-export function DistrictFilter({ allOpenBatches }: { allOpenBatches: BatchType[] }) {
+interface DistrictType  {
+    district: string;
+};
+
+export function DistrictFilter({ allDistrictsofAllOpenBatches }: { allDistrictsofAllOpenBatches: DistrictType[] }) {
     const router = useRouter();
 
-    const districts = [...new Set(allOpenBatches.map((batch) => batch.district).filter(Boolean))];
+    const districts = [...new Set(allDistrictsofAllOpenBatches.map((batch) => batch.district).filter(Boolean))];
 
     const handleDistrictChange = (value: string | null) => {
         if (value === null) return;

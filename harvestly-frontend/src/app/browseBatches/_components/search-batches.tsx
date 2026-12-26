@@ -19,6 +19,8 @@ export function SearchBatches() {
 
         if (value.trim()) {
             params.set("search", value);
+        } else {
+            params.delete("search");
         }
 
         router.push(`/browseBatches?${params.toString()}`);
@@ -32,7 +34,7 @@ export function SearchBatches() {
             />
             <Input
                 type="text"
-                placeholder="Search by title or farm name..."
+                placeholder="Search by title, crop name or farm name..."
                 aria-label="Search harvest batches"
                 onChange={handleSearchChange}
                 className="h-11 w-full rounded-xl border-emerald-200 bg-white pr-4 pl-10 text-sm text-stone-900 shadow-sm placeholder:text-stone-400 focus-visible:border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-100"
