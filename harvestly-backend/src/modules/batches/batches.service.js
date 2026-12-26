@@ -94,9 +94,30 @@ export const getAllBatchesService = async (batchStatus) => {
 
 
 // Operator
-export const getAllOpenBatchesService = async (batchStatus) => {
+export const getAllOpenBatchesService = async (reqQuery) => {
+    // console.log("req.query", reqQuery);
+    const query = { status: "open" };
 
-    const result = await batchesCollection.find({status: "open"}).toArray();
+    if (reqQuery) {
+        if (reqQuery.district && reqQuery.district !== "all") {
+            query.district = reqQuery.district;
+        }
+
+        if (reqQuery.category && reqQuery.category !=="all") {
+            query.category = reqQuery.category;
+        }
+
+        // search
+        if (reqQuery.search) {
+            query.$or = [
+                { title: { $regex: reqQuery.search, $options: "i" } },
+                { cropName: { $regex: reqQuery.search, $options: "i" } },
+                { farmName: { $regex: reqQuery.search, $options: "i" } },
+            ];
+        }
+    }
+
+    const result = await batchesCollection.find(query).toArray();
     return result;
 }
 

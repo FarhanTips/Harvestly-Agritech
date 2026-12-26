@@ -44,6 +44,6 @@ export const getAllBatchesController = async (req, res) => {
 
 // Public
 export const getAllOpenBatchesController = async (req, res) => {
-    const result = await getAllOpenBatchesService();
+    const result = await getAllOpenBatchesService(req.query);
     res.send(result);
 }
