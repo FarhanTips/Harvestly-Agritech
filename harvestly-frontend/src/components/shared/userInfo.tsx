@@ -1,3 +1,5 @@
+
+
 "use client";
 
 import Link from "next/link";
@@ -5,14 +7,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronDown, LogIn, LogOut } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuGroup,
-    DropdownMenuItem,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import {DropdownMenu,DropdownMenuContent,DropdownMenuGroup,DropdownMenuItem, DropdownMenuSeparator,DropdownMenuTrigger,} from "@/components/ui/dropdown-menu";
 import { Button } from "../ui/button";
 import { toast } from "../ui/toast";
 
@@ -81,14 +76,6 @@ const UserInfo = () => {
 
     return (
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* Dashboard - Desktop */}
-            <Link
-                href={`/${session?.user.userRole}`}
-                className="group hidden h-8 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-700 shadow-sm transition-colors duration-200 hover:border-emerald-200 hover:bg-emerald-50/60 hover:text-emerald-700 sm:inline-flex sm:h-9 sm:gap-2 sm:px-3 sm:text-xs md:h-10 md:px-4 md:text-sm"
-            >
-                Dashboard
-                <ArrowRight className="size-3.5 text-slate-400 transition-colors duration-200 group-hover:text-emerald-600 sm:size-4" />
-            </Link>
 
             {/* Account Dropdown */}
             <DropdownMenu>
@@ -170,8 +157,8 @@ const UserInfo = () => {
 
                     <DropdownMenuSeparator className="my-1.5 bg-emerald-100/70" />
 
-                    {/* Dashboard - Mobile */}
-                    <div className="sm:hidden">
+                    {/* Sign Out */}
+                    <DropdownMenuGroup>
                         <DropdownMenuItem className="group cursor-pointer rounded-xl p-0 focus:bg-emerald-50">
                             <Link
                                 href={`/${session?.user.userRole}`}
@@ -185,10 +172,7 @@ const UserInfo = () => {
                         </DropdownMenuItem>
 
                         <DropdownMenuSeparator className="my-1.5 bg-emerald-100/70" />
-                    </div>
 
-                    {/* Sign Out */}
-                    <DropdownMenuGroup>
                         <DropdownMenuItem
                             variant="destructive"
                             onClick={handleSignOut}
@@ -207,3 +191,4 @@ const UserInfo = () => {
 };
 
 export default UserInfo;
+

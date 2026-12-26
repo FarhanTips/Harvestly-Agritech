@@ -18,7 +18,11 @@ export function CategoryFilter() {
 
         const params = new URLSearchParams(window.location.search);
 
-        params.set("category", value);
+        if (value === "all") {
+            params.delete("category");
+        } else {
+            params.set("category", value);
+        }
 
         router.push(`/browseBatches?${params.toString()}`);
     };

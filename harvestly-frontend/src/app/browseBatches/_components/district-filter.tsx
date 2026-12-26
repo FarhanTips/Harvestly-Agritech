@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "
 import { useRouter } from "next/navigation";
 
 
-interface DistrictType  {
+interface DistrictType {
     district: string;
 };
 
@@ -22,7 +22,13 @@ export function DistrictFilter({ allDistrictsofAllOpenBatches }: { allDistrictso
         console.log("value of district filter", value);
 
         const params = new URLSearchParams(window.location.search);
-        params.set("district", value);
+
+        if (value === "all") {
+            params.delete("district");
+        } else {
+            params.set("district", value);
+        }
+
 
         router.push(`/browseBatches?${params.toString()}`);
     };

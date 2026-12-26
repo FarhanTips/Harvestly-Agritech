@@ -7,6 +7,7 @@ import { BatchType } from "@/lib/types/batchType";
 import { CategoryFilter } from "./_components/category-filter";
 import { DistrictFilter } from "./_components/district-filter";
 import { SearchBatches } from "./_components/search-batches";
+import { SortFilter } from "./_components/sort-filter";
 
 
 
@@ -25,6 +26,7 @@ const BrowseBatchesPage = async ({ searchParams }: BrowseBatchesPageProps) => {
     const allOpenBatches: BatchType[] = await getAllOpenBatches(query);
     const allDistrictsofAllOpenBatches: BatchType[] = await getAllDistrictsofAllOpenBatches();
 
+
     return (
         <main className="flex-1 bg-emerald-50/40 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.10),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(5,150,105,0.08),transparent_45%)]">
             <section className="mx-auto w-[92%] max-w-7xl py-8 sm:py-10 lg:py-12">
@@ -40,15 +42,16 @@ const BrowseBatchesPage = async ({ searchParams }: BrowseBatchesPageProps) => {
                     <p className="mt-2 text-sm text-stone-500">
                         {allOpenBatches.length}{" "}
                         {allOpenBatches.length === 1 ? "batch" : "batches"}{" "}
-                        from verified farmer groups. Book your kg before it sells out.
+                        from verified farmer groups. Pre-order fresh produce before it sells out!
                     </p>
                 </div>
 
                 {/* Search & filters */}
-                <div className="mb-8 grid gap-3 rounded-2xl border border-emerald-200/80 bg-white p-3 shadow-sm shadow-emerald-900/5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_13rem_13rem]">
+                <div className="mb-8 grid gap-3 rounded-2xl border border-emerald-200/80 bg-white p-3 shadow-sm shadow-emerald-900/5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_13rem_13rem_13rem] items-center">
                     <SearchBatches />
                     <DistrictFilter allDistrictsofAllOpenBatches={allDistrictsofAllOpenBatches} />
                     <CategoryFilter />
+                    <SortFilter />
                 </div>
 
                 {allOpenBatches.length === 0 ? (

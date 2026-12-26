@@ -1,3 +1,5 @@
+
+
 "use client";
 
 import Image from "next/image";
@@ -74,7 +76,7 @@ const NavBar = () => {
 
                 {/* Desktop Navigation */}
                 <nav
-                    className="hidden items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50/70 p-1 md:flex"
+                    className="hidden items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50/70 p-1 lg:flex"
                     aria-label="Main navigation"
                 >
                     {navItems.map(({ href, label, icon: Icon, active }) => (
@@ -105,7 +107,7 @@ const NavBar = () => {
                         aria-expanded={mobileOpen}
                         aria-controls="mobile-nav"
                         aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                        className="grid size-9 place-items-center rounded-xl border border-emerald-100 bg-white text-emerald-700 shadow-sm transition-colors duration-200 hover:bg-emerald-50 active:scale-95 md:hidden"
+                        className="grid size-9 place-items-center rounded-xl border border-emerald-100 bg-white text-emerald-700 shadow-sm transition-colors duration-200 hover:bg-emerald-50 active:scale-95 lg:hidden"
                     >
                         {mobileOpen ? (
                             <X className="size-4" aria-hidden="true" />
@@ -120,7 +122,7 @@ const NavBar = () => {
             <div
                 id="mobile-nav"
                 className={cn(
-                    "overflow-hidden bg-white/95 transition-all duration-300 ease-out md:hidden",
+                    "overflow-hidden bg-white/95 transition-all duration-300 ease-out lg:hidden",
                     mobileOpen ? "max-h-40 border-t border-emerald-100" : "max-h-0"
                 )}
             >
@@ -152,3 +154,4 @@ const NavBar = () => {
 };
 
 export default NavBar;
+
