@@ -1,20 +1,12 @@
+
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-    ArrowLeft,
-    CalendarDays,
-    Mail,
-    MapPin,
-    Package,
-    ShoppingBag,
-    Sprout,
-    Store,
-    Truck,
-    User,
-} from "lucide-react";
+import {ArrowLeft,CalendarDays,Mail,MapPin,Package,ShoppingBag,Sprout,Store,Truck,User,} from "lucide-react";
 import { getBatchById } from "@/lib/api/batches";
 import { BatchType } from "@/lib/types/batchType";
 import { getSession } from "@/lib/core/server";
+import PreOrderForm from "./_components/pre-order-form";
 
 interface BatchDetailsPageProps {
     params: Promise<{ id: string }>;
@@ -276,14 +268,7 @@ const BatchDetailsPage = async ({ params }: BatchDetailsPageProps) => {
                                     Sign in to Pre-order
                                 </Link>
                             ) : (
-                                <button
-                                    type="button"
-                                    disabled={isSoldOut || nonBuyer}
-                                    className="mt-5 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm transition-all hover:bg-emerald-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500"
-                                >
-                                    <ShoppingBag className="size-4" aria-hidden="true" />
-                                    {isSoldOut ? "Sold Out" : "Pre-order Now"}
-                                </button>
+                                <PreOrderForm batch={batch} />
                             )}
 
                             {session && nonBuyer && (

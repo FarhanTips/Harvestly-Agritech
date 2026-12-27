@@ -15,7 +15,7 @@ const UserInfo = () => {
     const router = useRouter();
 
     const { data: session, isPending } = authClient.useSession();
-    console.log("nav session", session, isPending);
+    // console.log("nav session", session, isPending);
 
     if (isPending) {
         return (
