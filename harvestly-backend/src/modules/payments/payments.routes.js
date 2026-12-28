@@ -173,8 +173,13 @@ paymentRouter.post('/cancel', async (req, res) => {
             createdAt: new Date().toISOString()
         };
         const result = await paymentsCollection.insertOne(paymentData);
+        console.log("FRONTEND_URL:", process.env.FRONTEND_URL);
+        console.log(
+            "REDIRECT URL:",
+            `${process.env.FRONTEND_URL}/cancel`
+        );
 
-        return res.redirect(`${process.env.FRONTEND_URL}/cancel`);
+        return res.redirect("https://harvestly-agritech-frontend.vercel.app/cancel");
     }
 
 
