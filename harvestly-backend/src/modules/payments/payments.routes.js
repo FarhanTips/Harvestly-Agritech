@@ -136,7 +136,7 @@ paymentRouter.post('/failure', async (req, res) => {
 })
 
 paymentRouter.post('/cancel', async (req, res) => {
-    console.log("cancel on server body", req.body);
+    // console.log("cancel on server body", req.body);
     const { tran_id, amount, currency, card_type, status } = req.body;
 
     if (status === "CANCELLED") {
@@ -179,7 +179,7 @@ paymentRouter.post('/cancel', async (req, res) => {
             `${process.env.FRONTEND_URL}/cancel`
         );
 
-        return res.redirect("https://harvestly-agritech-frontend.vercel.app/cancel");
+        return res.redirect(`${process.env.FRONTEND_URL}/cancel`);
     }
 
 
