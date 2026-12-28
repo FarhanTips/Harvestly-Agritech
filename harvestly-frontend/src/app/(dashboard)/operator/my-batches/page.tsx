@@ -12,24 +12,9 @@ import { EditBatchDialog } from "./_components/editBatchDialog";
 import { categoryStyles, statusMeta } from "../../_components/shared/batch-styles";
 
 
-
-const BatchActions = ({ batch }: { batch: BatchType }) => {
-    if (batch.status === "cancelled" || batch.status === "delivered") {
-        return null;
-    }
-
-    if (batch.status === "dispatched") {
-        return (
-            <div className="flex flex-wrap items-center justify-end gap-1.5">
-
-                <UpdateBatchStatusDialog batch={batch} action="delivered"></UpdateBatchStatusDialog>
-
-            </div>
-        );
-    }
-
+const OrdersButton = ({ batch }: { batch: BatchType }) => {
     return (
-        <div className="flex flex-wrap items-center justify-end gap-1.5">
+        <Link href={`/operator/my-batches/${batch._id}`}>
             <Button
                 type="button"
                 variant="outline"
@@ -39,6 +24,36 @@ const BatchActions = ({ batch }: { batch: BatchType }) => {
                 <ClipboardList className="size-3.5" />
                 Orders
             </Button>
+        </Link>
+    );
+};
+
+const BatchActions = ({ batch }: { batch: BatchType }) => {
+    if (batch.status === "cancelled" || batch.status === "delivered") {
+        return (
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+
+                <OrdersButton batch={batch} />
+
+            </div>
+        );
+    }
+
+    if (batch.status === "dispatched") {
+        return (
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+
+                <OrdersButton batch={batch} />
+
+                <UpdateBatchStatusDialog batch={batch} action="delivered"></UpdateBatchStatusDialog>
+
+            </div>
+        );
+    }
+
+    return (
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+            <OrdersButton batch={batch} />
 
             <EditBatchDialog batch={batch}></EditBatchDialog>
 

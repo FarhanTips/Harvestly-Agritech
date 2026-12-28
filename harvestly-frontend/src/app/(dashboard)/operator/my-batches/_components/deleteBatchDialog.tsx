@@ -24,14 +24,20 @@ export function DeleteBatchDialog({ batchId }: DeleteBatchDialogProps) {
 
         const result = await deleteBatch(batchId);
         console.log("delete result", result);
-        if (result.deletedCount > 0) {
+        if (result.success) {
             toast.add({
                 title: "Delete Successful!",
-                description: "The bach has been deleted successfully.",
+                description: "The batch has been deleted successfully.",
             });
             router.refresh();
+        } else {
+            toast.add({
+                title: "Delete Failed!",
+                description: result.msg,
+            });
         }
     }
+    
     return (
         <AlertDialog open={open} onOpenChange={setOpen}>
             <AlertDialogTrigger
