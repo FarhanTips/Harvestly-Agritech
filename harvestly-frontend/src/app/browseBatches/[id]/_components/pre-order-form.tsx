@@ -25,6 +25,7 @@ const PreOrderForm = ({ batch }: { batch: BatchType }) => {
 
     const user = session?.user;
     const isSoldOut = batch.availableKg <= 0;
+    const isDatePassed = new Date(batch.harvestDate).getTime() < new Date().setHours(0, 0, 0, 0);
     const nonBuyer = user?.userRole !== 'user';
 
     const kg = Number(quantity) || 0;
@@ -105,13 +106,13 @@ const PreOrderForm = ({ batch }: { batch: BatchType }) => {
                 render={
                     <Button
                         type="button"
-                        disabled={isPending || isSoldOut || nonBuyer}
+                        disabled={isPending || isSoldOut || nonBuyer || isDatePassed}
                         className="mt-5 h-11 w-full cursor-pointer gap-2 rounded-xl bg-emerald-700 text-sm font-bold text-white shadow-sm hover:bg-emerald-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500"
                     />
                 }
             >
                 <ShoppingBag className="size-4" aria-hidden="true" />
-                {isSoldOut ? 'Sold Out' : 'Pre-order Now'}
+                {isDatePassed ? 'Harvest Date Passed' : isSoldOut ? 'Sold Out' : 'Pre-order Now'}
             </DialogTrigger>
 
             <DialogContent className="max-h-[90vh] overflow-y-auto md:max-w-xl">
