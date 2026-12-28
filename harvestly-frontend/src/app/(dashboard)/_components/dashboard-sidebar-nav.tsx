@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bookmark, BriefcaseBusiness, ClipboardList, Package, PlusCircle, Sprout, User, Users } from "lucide-react";
+import { Bookmark, BriefcaseBusiness, Package, PlusCircle, Sprout, User, Users } from "lucide-react";
 
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
