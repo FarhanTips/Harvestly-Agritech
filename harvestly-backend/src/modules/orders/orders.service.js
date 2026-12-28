@@ -50,3 +50,14 @@ export const createOrderService = async (newOrder) => {
 
     return result;
 };
+
+
+
+
+
+// operator
+export const getMyAllOrdersByBatchIdService = async (operatorEmail, batchId) => {
+    const result = await ordersCollection.find({ operatorEmail: operatorEmail, batchId: batchId }).toArray();
+    return result;
+}
+

@@ -2,6 +2,7 @@
 
 import { ObjectId } from "mongodb";
 import { batchesCollection } from "./batches.model.js";
+import { ordersCollection } from "../orders/orders.model.js";
 
 
 //  Operator
@@ -19,22 +20,97 @@ export const getMyAllBatchesService = async (operatorEmail) => {
 
 
 export const deleteBatchService = async (id, operatorEmail) => {
-    const result = await batchesCollection.deleteOne({ _id: new ObjectId(id), operatorEmail: operatorEmail });
-    return result;
-}
+
+    // Check if batch has any confirmed order
+    const confirmedOrder = await ordersCollection.findOne({
+        batchId: id,
+        status: "confirmed"
+    });
+
+    if (confirmedOrder) {
+        return {
+            success: false,
+            msg: "Cannot delete batch with confirmed orders"
+        };
+    }
+
+    const result = await batchesCollection.deleteOne({
+        _id: new ObjectId(id),
+        operatorEmail: operatorEmail
+    });
+
+    return {
+        success: result.deletedCount > 0,
+        msg: result.deletedCount > 0
+            ? "Batch deleted successfully"
+            : "Batch not found"
+    };
+};
 
 
 export const updateBatchStatusService = async (id, body, operatorEmail) => {
 
-    if (body.status === "cancelled" || body.status === "dispatched") {
+    if (body.status === "cancelled") {
         const result = await batchesCollection.updateOne(
-            { _id: new ObjectId(id), status: "open", operatorEmail: operatorEmail },
             {
-                $set: { status: body.status }
+                _id: new ObjectId(id),
+                status: "open",
+                operatorEmail: operatorEmail
+            },
+            {
+                $set: { status: "cancelled" }
             }
         );
+
+        if (result.modifiedCount === 0) return result;
+
+        await ordersCollection.updateMany(
+            {
+                batchId: id,
+                status: "confirmed",
+                paymentStatus: "paid"
+            },
+            {
+                $set: {
+                    status: "cancelled",
+                    paymentStatus: "refund_pending"
+                }
+            }
+        );
+
         return result;
     }
+
+    if (body.status === "dispatched") {
+        const result = await batchesCollection.updateOne(
+            {
+                _id: new ObjectId(id),
+                status: "open",
+                operatorEmail: operatorEmail
+            },
+            {
+                $set: { status: "dispatched" }
+            }
+        );
+
+        if (result.modifiedCount === 0) return result;
+
+        await ordersCollection.updateMany(
+            {
+                batchId: id,
+                status: "confirmed",
+                paymentStatus: "paid"
+            },
+            {
+                $set: {
+                    status: "dispatched"
+                }
+            }
+        );
+
+        return result;
+    }
+
     if (body.status === "delivered") {
         const result = await batchesCollection.updateOne(
             {
@@ -46,11 +122,27 @@ export const updateBatchStatusService = async (id, body, operatorEmail) => {
                 $set: { status: "delivered" }
             }
         );
+
+        if (result.modifiedCount === 0) return result;
+
+        await ordersCollection.updateMany(
+            {
+                batchId: id,
+                status: "dispatched",
+                paymentStatus: "paid"
+            },
+            {
+                $set: {
+                    status: "delivered"
+                }
+            }
+        );
+
         return result;
     }
-    return { msg: "Invalid status request" }
 
-}
+    return { msg: "Invalid status request" };
+};
 
 
 export const updateBatchService = async (id, body, operatorEmail) => {

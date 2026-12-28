@@ -15,3 +15,11 @@ export const verifyOperator = async (req, res, next) => {
   next();
 }
 
+
+export const verifyUser = async (req, res, next) => {
+  if (req.user.userRole !== "user") {
+    return res.status(403).send({ msg: "Forbidden" });
+  }
+  next();
+}
+
