@@ -10,7 +10,7 @@ import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, } from "@/components/u
 import { cn } from "@/lib/utils";
 
 const menuItemsByRole = {
-    customer: [
+    user: [
         { name: "My Rentals", url: "/customer/myRentals", icon: BriefcaseBusiness },
         { name: "Favorites", url: "/customer/favorites", icon: Bookmark },
         { name: "Profile", url: "/profile", icon: User },
@@ -33,7 +33,7 @@ export type DashboardRole = keyof typeof menuItemsByRole;
 
 export function DashboardSidebarNav({ role }: { role: DashboardRole }) {
     const pathname = usePathname();
-    const items = menuItemsByRole[role] ?? menuItemsByRole.customer;
+    const items = menuItemsByRole[role] ?? menuItemsByRole.user;
 
     return (
         <SidebarMenu className="gap-1.5">

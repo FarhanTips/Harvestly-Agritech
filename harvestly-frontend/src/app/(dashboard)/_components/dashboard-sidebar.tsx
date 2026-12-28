@@ -6,14 +6,14 @@ import { getSession } from "@/lib/core/server";
 import { type DashboardRole, DashboardSidebarNav } from "./dashboard-sidebar-nav";
 
 const roleMeta = {
-    customer: {
-        label: "Customer workspace",
+    user: {
+        label: "Buyer workspace",
         icon: UserRound,
         badgeBg: "bg-sky-100 text-sky-800 border-sky-200",
         dot: "bg-sky-600",
     },
-    owner: {
-        label: "Owner workspace",
+    operator: {
+        label: "Operator workspace",
         icon: Store,
         badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-200",
         dot: "bg-emerald-600",
@@ -39,7 +39,7 @@ export async function DashboardSidebar() {
         icon: RoleIcon,
         badgeBg,
         dot,
-    } = roleMeta[role] ?? roleMeta.customer;
+    } = roleMeta[role] ?? roleMeta.user;
     const initial = session.user.name?.charAt(0).toUpperCase() || "U";
     const image = session.user.image;
 
