@@ -76,7 +76,7 @@ const PreOrderForm = ({ batch }: { batch: BatchType }) => {
             return;
         }
 
-        const resultPaymentInit = await fetch(`http://localhost:5000/api/v1/payments/init`, {
+        const resultPaymentInit = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/payments/init`, {
             method: "POST",
             headers: {
                 "content-type": "application/json",
