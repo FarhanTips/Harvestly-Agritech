@@ -8,10 +8,16 @@ import { ObjectId } from "mongodb";
 import 'dotenv/config';
 import { batchesCollection } from "../batches/batches.model.js";
 import { paymentsCollection } from "./payments.model.js";
+import { verifyToken } from "../../config/jwtTokenVerify.js";
+import { verifyAdmin } from "../../config/verifyAcoountHolder.js";
+import { getAllPaymentsController } from "./payments.controller.js";
+
 
 
 export const paymentRouter = Router();
 
+// Admin
+paymentRouter.get("/all-payments", verifyToken, verifyAdmin, getAllPaymentsController);
 
 const getSSLCz = () => {
     const sslcz = new SSLCommerzPayment(

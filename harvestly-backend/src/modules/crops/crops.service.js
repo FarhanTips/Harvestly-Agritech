@@ -2,6 +2,7 @@
 
 import { ObjectId } from "mongodb";
 import { cropsCollection } from "./crops.model.js";
+import { batchesCollection } from "../batches/batches.model.js";
 
 // Admin
 export const createCropService = async (newCrop) => {
@@ -16,7 +17,7 @@ export const getAllCropsService = async () => {
 }
 
 export const updateCropStatusService = async (id, body) => {
-    
+
     const result = await cropsCollection.updateOne(
         { _id: new ObjectId(id) },
         {
@@ -28,10 +29,32 @@ export const updateCropStatusService = async (id, body) => {
 }
 
 
+// export const deleteCropService = async (id) => {
+//     const result = await cropsCollection.deleteOne({ _id: new ObjectId(id) });
+//     return result;
+// }
+
+
 export const deleteCropService = async (id) => {
-    const result = await cropsCollection.deleteOne({ _id: new ObjectId(id) });
-    return result;
-}
+
+    const existingBatch = await batchesCollection.findOne({cropId: id});
+
+    if (existingBatch) {
+        return {
+            success: false,
+            msg: "Cannot delete crop because it is used in a batch."
+        };
+    }
+
+    const result = await cropsCollection.deleteOne({_id: new ObjectId(id)});
+
+    return {
+        success: result.deletedCount > 0,
+        msg: result.deletedCount > 0
+            ? "Crop deleted successfully"
+            : "Crop not found"
+    };
+};
 
 
 export const updateCropService = async (id, body) => {
