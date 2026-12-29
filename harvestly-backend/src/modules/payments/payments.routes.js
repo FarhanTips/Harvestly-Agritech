@@ -9,8 +9,8 @@ import 'dotenv/config';
 import { batchesCollection } from "../batches/batches.model.js";
 import { paymentsCollection } from "./payments.model.js";
 import { verifyToken } from "../../config/jwtTokenVerify.js";
-import { verifyAdmin } from "../../config/verifyAcoountHolder.js";
-import { getAllPaymentsController } from "./payments.controller.js";
+import { verifyAdmin, verifyUser } from "../../config/verifyAcoountHolder.js";
+import { getAllPaymentsController, getMyAllPaymentsController } from "./payments.controller.js";
 
 
 
@@ -18,6 +18,11 @@ export const paymentRouter = Router();
 
 // Admin
 paymentRouter.get("/all-payments", verifyToken, verifyAdmin, getAllPaymentsController);
+
+
+// user
+paymentRouter.get("/my-all-payments", verifyToken , verifyUser, getMyAllPaymentsController);
+
 
 const getSSLCz = () => {
     const sslcz = new SSLCommerzPayment(

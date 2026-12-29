@@ -1,6 +1,6 @@
 
 
-import { createOrderService, getMyAllOrdersByBatchIdService } from "./orders.service.js";
+import { createOrderService, getMyAllOrdersByBatchIdService, getMyAllOrdersService } from "./orders.service.js";
 
 
 
@@ -18,3 +18,10 @@ export const getMyAllOrdersByBatchIdController = async (req, res) => {
     res.send(result);
 }
 
+
+
+// user
+export const getMyAllOrdersController = async (req, res) => {
+    const result = await getMyAllOrdersService(req.user.email, req.query);
+    res.send(result);
+}

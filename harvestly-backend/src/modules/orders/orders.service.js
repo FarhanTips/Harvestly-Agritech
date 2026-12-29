@@ -61,3 +61,16 @@ export const getMyAllOrdersByBatchIdService = async (operatorEmail, batchId) => 
     return result;
 }
 
+
+
+// user
+export const getMyAllOrdersService = async (buyerEmail, reqQuery) => {
+    const query = { buyerEmail: buyerEmail };
+
+    if (reqQuery.status) {
+        query.status = reqQuery.status;
+    }
+    const result = await ordersCollection.find(query).toArray();
+    return result;
+}
+

@@ -1,16 +1,21 @@
 
 
-import { getAllPaymentsService } from "./payments.service.js";
+import { getAllPaymentsService, getMyAllPaymentsService } from "./payments.service.js";
 
 
-
+// Admin
 export const getAllPaymentsController = async (req, res) => {
-    const result = await getAllPaymentsService(req.body);
+    const result = await getAllPaymentsService(req.query);
     res.send(result);
 }
 
 
 
+// user
+export const getMyAllPaymentsController = async (req, res) => {
+    const result = await getMyAllPaymentsService(req.user.email);
+    res.send(result);
+}
 
 
 

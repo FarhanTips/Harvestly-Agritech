@@ -3,8 +3,14 @@
 import { paymentsCollection } from "./payments.model.js";
 
 
-export const getAllPaymentsService = async () => {
-    const allPayments = await paymentsCollection.find().toArray();
+// Admin
+export const getAllPaymentsService = async (reqQuery) => {
+    const query = {};
+
+    if (reqQuery.status){
+        query.status = reqQuery.status;
+    }
+    const allPayments = await paymentsCollection.find(query).toArray();
 
     const revenueResult = await paymentsCollection.aggregate([
         {
@@ -25,4 +31,11 @@ export const getAllPaymentsService = async () => {
 }
 
 
+
+// user
+export const getMyAllPaymentsService = async (buyerEmail) => {
+
+    const result = await paymentsCollection.find({buyerEmail: buyerEmail}).toArray();
+    return result;
+}
 
