@@ -4,28 +4,19 @@ import { ClipboardList, MapPin, Package, Phone, Store } from "lucide-react";
 import { getMyAllOrdersByBatchId } from "@/lib/api/order";
 import { OrderType } from "@/lib/types/orderType";
 import { notFound } from "next/navigation";
+import { orderStatusMeta, paymentStatusMeta } from "@/app/(dashboard)/_components/shared/order_style";
+import { formatCurrency } from "@/app/(dashboard)/_components/dashboard-overview";
+
 
 
 interface BatchOrdersDetailsPageProps {
     params: Promise<{ id: string }>;
 }
 
-const orderStatusStyles: Record<string, string> = {
-    pending: "border-amber-200 bg-amber-50 text-amber-700",
-    confirmed: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    dispatched: "border-sky-200 bg-sky-50 text-sky-700",
-    delivered: "border-indigo-200 bg-indigo-50 text-indigo-700",
-    cancelled: "border-orange-200 bg-orange-50 text-orange-700",
-    failed: "border-rose-200 bg-rose-50 text-rose-700",
-};
 
-const paymentStatusStyles: Record<string, string> = {
-    paid: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    unpaid: "border-amber-200 bg-amber-50 text-amber-700",
-    refund_pending: "border-sky-200 bg-sky-50 text-sky-700",
-};
-
-const BatchOrdersDetailsPage = async ({ params }: BatchOrdersDetailsPageProps) => {
+const BatchOrdersDetailsPage = async ({
+    params,
+}: BatchOrdersDetailsPageProps) => {
     const { id } = await params;
     const batchOrders: OrderType[] = await getMyAllOrdersByBatchId(id);
 
@@ -49,7 +40,8 @@ const BatchOrdersDetailsPage = async ({ params }: BatchOrdersDetailsPageProps) =
                     {batchTitle}
                 </h1>
                 <p className="text-xs text-stone-500 sm:text-sm">
-                    {batchOrders.length} {batchOrders.length === 1 ? "order" : "orders"} listed
+                    {batchOrders.length}{" "}
+                    {batchOrders.length === 1 ? "order" : "orders"} listed
                 </p>
             </div>
 
@@ -58,7 +50,9 @@ const BatchOrdersDetailsPage = async ({ params }: BatchOrdersDetailsPageProps) =
                     <span className="grid size-12 place-items-center rounded-2xl bg-emerald-100 text-emerald-600">
                         <Package className="size-6" aria-hidden="true" />
                     </span>
-                    <h2 className="mt-3 text-base font-bold text-stone-900">No orders found</h2>
+                    <h2 className="mt-3 text-base font-bold text-stone-900">
+                        No orders found
+                    </h2>
                     <p className="mt-1 text-sm text-stone-500">
                         Orders for this batch will appear here once buyers check out.
                     </p>
@@ -79,6 +73,7 @@ const BatchOrdersDetailsPage = async ({ params }: BatchOrdersDetailsPageProps) =
                                     <th className="px-4 py-4">Payment</th>
                                 </tr>
                             </thead>
+
                             <tbody className="divide-y divide-emerald-100/70">
                                 {batchOrders.map((order) => (
                                     <tr
@@ -86,34 +81,51 @@ const BatchOrdersDetailsPage = async ({ params }: BatchOrdersDetailsPageProps) =
                                         className="align-top transition-colors even:bg-emerald-50/25 hover:bg-emerald-50/70"
                                     >
                                         <td className="px-4 py-3">
-                                            <p className="font-bold text-stone-900">{order.buyerName}</p>
-                                            <p className="text-xs text-stone-500">{order.buyerEmail}</p>
+                                            <p className="font-bold text-stone-900">
+                                                {order.buyerName}
+                                            </p>
+                                            <p className="text-xs text-stone-500">
+                                                {order.buyerEmail}
+                                            </p>
                                         </td>
+
                                         <td className="px-4 py-3 whitespace-nowrap text-stone-700">
                                             {order.buyerPhone}
                                         </td>
+
                                         <td className="max-w-60 px-4 py-3 text-stone-700">
                                             <p>{order.deliveryAddress}</p>
-                                            <p className="text-xs text-stone-500">{order.deliveryDistrict}</p>
+                                            <p className="text-xs text-stone-500">
+                                                {order.deliveryDistrict}
+                                            </p>
                                         </td>
+
                                         <td className="px-4 py-3 whitespace-nowrap font-medium text-stone-700">
                                             {order.quantityKg} kg
                                         </td>
+
                                         <td className="px-4 py-3 whitespace-nowrap font-bold text-emerald-700">
-                                            ৳{order.totalAmount}
+                                            {formatCurrency(order.totalAmount)}
                                         </td>
+
+                                        {/* Order Status with Colored Dot */}
                                         <td className="px-4 py-3">
                                             <span
-                                                className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${orderStatusStyles[order.status] ?? "border-stone-200 bg-stone-100 text-stone-700"}`}
+                                                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${orderStatusMeta[order.status].badge}`}
                                             >
+                                                <span
+                                                    className={`size-1.5 rounded-full ${orderStatusMeta[order.status].dot}`}
+                                                />
                                                 {order.status}
                                             </span>
                                         </td>
+
+                                        {/* Payment Status */}
                                         <td className="px-4 py-3">
                                             <span
-                                                className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${paymentStatusStyles[order.paymentStatus] ?? "border-stone-200 bg-stone-100 text-stone-700"}`}
+                                                className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${paymentStatusMeta[order.paymentStatus].badge}`}
                                             >
-                                                {order.paymentStatus.replace("_", " ")}
+                                                {paymentStatusMeta[order.paymentStatus].label}
                                             </span>
                                         </td>
                                     </tr>
@@ -127,33 +139,49 @@ const BatchOrdersDetailsPage = async ({ params }: BatchOrdersDetailsPageProps) =
                         {batchOrders.map((order) => (
                             <article
                                 key={order._id}
-                                className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+                                className={`overflow-hidden rounded-2xl border border-stone-200 border-t-4 bg-white shadow-sm ${orderStatusMeta[order.status].border}`}
                             >
                                 <div className="flex items-start justify-between gap-3 p-4">
                                     <div className="min-w-0">
                                         <h2 className="truncate text-sm font-bold text-stone-900">
                                             {order.buyerName}
                                         </h2>
-                                        <p className="truncate text-xs text-stone-500">{order.buyerEmail}</p>
+                                        <p className="truncate text-xs text-stone-500">
+                                            {order.buyerEmail}
+                                        </p>
                                     </div>
+
+                                    {/* Order Status with Colored Dot */}
                                     <span
-                                        className={`inline-flex shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold capitalize ${orderStatusStyles[order.status] ?? "border-stone-200 bg-stone-100 text-stone-700"}`}
+                                        className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold capitalize ${orderStatusMeta[order.status].badge}`}
                                     >
+                                        <span
+                                            className={`size-1.5 rounded-full ${orderStatusMeta[order.status].dot}`}
+                                        />
                                         {order.status}
                                     </span>
                                 </div>
 
                                 <div className="space-y-2 border-t border-stone-100 px-4 py-3 text-xs">
                                     <div className="flex items-start gap-2 text-stone-600">
-                                        <Phone className="mt-0.5 size-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+                                        <Phone
+                                            className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
+                                            aria-hidden="true"
+                                        />
                                         <span>{order.buyerPhone}</span>
                                     </div>
+
                                     <div className="flex items-start gap-2 text-stone-600">
-                                        <MapPin className="mt-0.5 size-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+                                        <MapPin
+                                            className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
+                                            aria-hidden="true"
+                                        />
                                         <span>
-                                            {order.deliveryAddress}, {order.deliveryDistrict}
+                                            {order.deliveryAddress},{" "}
+                                            {order.deliveryDistrict}
                                         </span>
                                     </div>
+
                                     <div className="flex items-center justify-between gap-2 pt-1">
                                         <span className="text-stone-500">
                                             Quantity:{" "}
@@ -161,19 +189,27 @@ const BatchOrdersDetailsPage = async ({ params }: BatchOrdersDetailsPageProps) =
                                                 {order.quantityKg} kg
                                             </strong>
                                         </span>
-                                        <span className="font-bold text-emerald-700">৳{order.totalAmount}</span>
+
+                                        <span className="font-bold text-emerald-700">
+                                            {formatCurrency(order.totalAmount)}
+                                        </span>
                                     </div>
                                 </div>
 
+                                {/* Payment Footer */}
                                 <div className="flex items-center justify-between border-t border-emerald-100 bg-emerald-50/40 px-4 py-2.5 text-xs">
                                     <span className="flex items-center gap-1.5 font-medium text-stone-500">
-                                        <ClipboardList className="size-3.5" aria-hidden="true" />
+                                        <ClipboardList
+                                            className="size-3.5"
+                                            aria-hidden="true"
+                                        />
                                         Payment
                                     </span>
+
                                     <span
-                                        className={`inline-flex rounded-full border px-2 py-0.5 text-[11px] font-semibold capitalize ${paymentStatusStyles[order.paymentStatus] ?? "border-stone-200 bg-stone-100 text-stone-700"}`}
+                                        className={`inline-flex rounded-full border px-2 py-0.5 text-[11px] font-semibold ${paymentStatusMeta[order.paymentStatus].badge}`}
                                     >
-                                        {order.paymentStatus.replace("_", " ")}
+                                        {paymentStatusMeta[order.paymentStatus].label}
                                     </span>
                                 </div>
                             </article>

@@ -10,6 +10,7 @@ import { DeleteBatchDialog } from "./_components/deleteBatchDialog";
 import { UpdateBatchStatusDialog } from "./_components/updateBatchStatusDialog";
 import { EditBatchDialog } from "./_components/editBatchDialog";
 import { categoryStyles, statusMeta } from "../../_components/shared/batch-styles";
+import { formatCurrency } from "../../_components/dashboard-overview";
 
 
 const OrdersButton = ({ batch }: { batch: BatchType }) => {
@@ -170,7 +171,7 @@ const MyBatchesPage = async () => {
                                                 {soldKg} / {batch.totalKg} kg
                                             </td>
                                             <td className="px-4 py-3 whitespace-nowrap font-bold text-emerald-700">
-                                                ৳{batch.pricePerKg}
+                                                {formatCurrency(batch.pricePerKg)}
                                             </td>
                                             <td className="px-4 py-3">
                                                 <span
@@ -243,7 +244,7 @@ const MyBatchesPage = async () => {
                                         </div>
                                         <div className="text-right">
                                             <p className="text-stone-400">Price / Kg</p>
-                                            <p className="font-bold text-emerald-700">৳{batch.pricePerKg}</p>
+                                            <p className="font-bold text-emerald-700">৳{formatCurrency(batch.pricePerKg)}</p>
                                         </div>
                                     </div>
 

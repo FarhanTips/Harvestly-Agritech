@@ -16,7 +16,7 @@ const AllBatchesPage = async ({ searchParams }: AllBatchesPageProps) => {
     const queryObject = await searchParams;
     // console.log("deko",queryObject);
     const query = new URLSearchParams(queryObject as Record<string, string>).toString();
-    console.log("query from searchParams", query);
+    // console.log("query from searchParams", query);
 
 
     const allBatches: BatchType[] = await getAllBatches(query);

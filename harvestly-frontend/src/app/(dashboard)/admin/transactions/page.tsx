@@ -3,6 +3,9 @@
 import { CalendarDays, ReceiptText, ShieldCheck, Wallet } from "lucide-react";
 import { getAllPayments } from "@/lib/api/payments";
 import { PaymentType } from "@/lib/types/paymentType";
+import { formatCurrency } from "../../_components/dashboard-overview";
+import { statusMeta } from "../../_components/shared/payment-style";
+import { StatusFilter } from "./_components/status-filter";
 
 
 
@@ -11,29 +14,6 @@ interface AllPaymentsType {
     totalRevenue: number;
 }
 
-const statusMeta: Record<
-    PaymentType["status"],
-    { badge: string; dot: string; border: string; footer: string }
-> = {
-    VALID: {
-        badge: "border-emerald-200 bg-emerald-50 text-emerald-700",
-        dot: "bg-emerald-500",
-        border: "border-t-emerald-500",
-        footer: "border-emerald-100 bg-emerald-50/40",
-    },
-    CANCELLED: {
-        badge: "border-amber-200 bg-amber-50 text-amber-700",
-        dot: "bg-amber-500",
-        border: "border-t-amber-500",
-        footer: "border-amber-100 bg-amber-50/40",
-    },
-    FAILED: {
-        badge: "border-rose-200 bg-rose-50 text-rose-700",
-        dot: "bg-rose-500",
-        border: "border-t-rose-400",
-        footer: "border-rose-100 bg-rose-50/35",
-    },
-};
 
 const formatDate = (value: string) =>
     new Date(value).toLocaleDateString("en-US", {
@@ -42,11 +22,22 @@ const formatDate = (value: string) =>
         year: "numeric",
     });
 
-const formatAmount = (payment: PaymentType) =>
-    `${payment.amount.toLocaleString()} ${payment.currency}`;
 
-const AllTransactionsPage = async () => {
-    const { allPayments, totalRevenue }: AllPaymentsType = await getAllPayments();
+
+interface AllTransactionsPageProps {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
+
+
+
+const AllTransactionsPage = async ({ searchParams }: AllTransactionsPageProps) => {
+    const queryObject = await searchParams;
+    // console.log("deko",queryObject);
+    const query = new URLSearchParams(queryObject as Record<string, string>).toString();
+    // console.log("query from searchParams", query);
+
+
+    const { allPayments, totalRevenue }: AllPaymentsType = await getAllPayments(query);
     const currency = allPayments[0]?.currency ?? "BDT";
 
     return (
@@ -84,6 +75,11 @@ const AllTransactionsPage = async () => {
                         {(totalRevenue ?? 0).toLocaleString()} {currency}
                     </p>
                 </div>
+            </div>
+
+            {/* Status Filter */}
+            <div className="mb-6 flex justify-end">
+                <StatusFilter />
             </div>
 
             {allPayments.length === 0 ? (
@@ -137,7 +133,7 @@ const AllTransactionsPage = async () => {
                                                 {payment.cropName}
                                             </td>
                                             <td className="px-4 py-3 whitespace-nowrap font-medium text-stone-700">
-                                                {formatAmount(payment)}
+                                                {formatCurrency(payment.amount)}
                                             </td>
                                             <td className="px-4 py-3">
                                                 <span className="inline-flex rounded-full border border-stone-200 bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-700">
@@ -221,7 +217,7 @@ const AllTransactionsPage = async () => {
                                             <span className="font-normal text-stone-500">
                                                 Amount:
                                             </span>{" "}
-                                            {formatAmount(payment)}
+                                            {formatCurrency(payment.amount)}
                                         </p>
                                     </div>
                                 </article>

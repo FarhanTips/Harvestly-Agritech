@@ -10,3 +10,11 @@ export const getAllPayments = async (query?: string) => {
 };
 
 
+
+export const getMyAllPayments = async () => {
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/payments/my-all-payments`;
+    const res = await authFetch(api);
+    return res;
+};
+
+

@@ -4,16 +4,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bookmark, BriefcaseBusiness, Package, PlusCircle, ReceiptText, Sprout, User, Users } from "lucide-react";
+import { ClipboardList, CreditCard, Package, PlusCircle, ReceiptText, Sprout, User, UserRound, Users } from "lucide-react";
 
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
 const menuItemsByRole = {
     user: [
-        { name: "My Rentals", url: "/customer/myRentals", icon: BriefcaseBusiness },
-        { name: "Favorites", url: "/customer/favorites", icon: Bookmark },
-        { name: "Profile", url: "/profile", icon: User },
+        { name: "My Orders", url: "/user/my-orders", icon: ClipboardList },
+        { name: "Payment History", url: "/user/payments", icon: CreditCard },
+        { name: "Profile", url: "/profile", icon: UserRound },
     ],
     operator: [
         { name: "Add Batch", url: "/operator/addBatch", icon: PlusCircle },

@@ -17,28 +17,28 @@ export const statusMeta: Record<
     { badge: string; dot: string; border: string; footer: string }
 > = {
     open: {
-        badge: "border-emerald-200 bg-emerald-50 text-emerald-700",
-        dot: "bg-emerald-500",
-        border: "border-t-emerald-500",
-        footer: "border-emerald-100 bg-emerald-50/40",
+        badge: "border-sky-200 bg-sky-50 text-sky-700",
+        dot: "bg-sky-500",
+        border: "border-t-sky-500",
+        footer: "border-sky-100 bg-sky-50/40",
     },
     dispatched: {
-        badge: "border-amber-200 bg-amber-50 text-amber-700",
-        dot: "bg-amber-500",
-        border: "border-t-amber-500",
-        footer: "border-amber-100 bg-amber-50/40",
+        badge: "border-orange-200 bg-orange-50 text-orange-700",
+        dot: "bg-orange-500",
+        border: "border-t-orange-500",
+        footer: "border-orange-100 bg-orange-50/40",
     },
     delivered: {
-        badge: "border-blue-200 bg-blue-50 text-blue-700",
-        dot: "bg-blue-500",
-        border: "border-t-blue-500",
-        footer: "border-blue-100 bg-blue-50/40",
+        badge: "border-teal-200 bg-teal-50 text-teal-700",
+        dot: "bg-teal-500",
+        border: "border-t-teal-500",
+        footer: "border-teal-100 bg-teal-50/40",
     },
     cancelled: {
-        badge: "border-rose-200 bg-rose-50 text-rose-700",
-        dot: "bg-rose-500",
-        border: "border-t-rose-400",
-        footer: "border-rose-100 bg-rose-50/35",
+        badge: "border-red-200 bg-red-50 text-red-700",
+        dot: "bg-red-500",
+        border: "border-t-red-500",
+        footer: "border-red-100 bg-red-50/40",
     },
 };
 

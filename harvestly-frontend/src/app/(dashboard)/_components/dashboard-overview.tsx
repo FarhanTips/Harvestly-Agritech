@@ -46,7 +46,7 @@ const statusStyles: Record<string, string> = {
 export const formatCurrency = (amount?: number) =>
     new Intl.NumberFormat("en-US", {
         style: "currency",
-        currency: "USD",
+        currency: "BDT",
         maximumFractionDigits: 0,
     }).format(Number(amount) || 0);
 
