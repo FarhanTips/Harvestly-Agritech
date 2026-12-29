@@ -45,6 +45,7 @@ export async function DashboardSidebar() {
 
     return (
         <Sidebar
+            collapsible="offcanvas"
             className="border-emerald-100 bg-emerald-50/40 **:data-[slot=sidebar-inner]:bg-emerald-50/40"
             style={
                 {
@@ -60,7 +61,7 @@ export async function DashboardSidebar() {
             <SidebarHeader className="gap-3.5 px-3 pt-4 pb-2">
 
                 {/* Solid Workspace Role Card */}
-                <div className="flex items-center gap-2.5 rounded-xl border border-emerald-100 bg-white p-2.5 shadow-2xs">
+                <div className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-white p-2.5 shadow-2xs group-data-[collapsible=icon]:hidden">
                     <span
                         className={`grid size-8 shrink-0 place-items-center rounded-lg border ${badgeBg}`}
                     >

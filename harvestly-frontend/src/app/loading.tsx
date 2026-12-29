@@ -2,7 +2,7 @@
 
 export default function Loading() {
     return (
-        <main className="flex flex-1 items-center justify-center bg-linear-to-b from-emerald-50/70 via-white to-emerald-50 px-4 py-16 sm:px-6 lg:px-8">
+        <main className="flex flex-1 min-h-screen items-center justify-center bg-linear-to-b from-emerald-50/70 via-white to-emerald-50 px-4 py-16 sm:px-6 lg:px-8">
             <div
                 role="status"
                 aria-live="polite"
