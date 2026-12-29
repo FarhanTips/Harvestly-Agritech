@@ -9,8 +9,8 @@ const roleMeta = {
     user: {
         label: "Buyer workspace",
         icon: UserRound,
-        badgeBg: "bg-sky-100 text-sky-800 border-sky-200",
-        dot: "bg-sky-600",
+        badgeBg: "bg-teal-100 text-teal-800 border-teal-200",
+        dot: "bg-teal-600",
     },
     operator: {
         label: "Operator workspace",
@@ -21,8 +21,8 @@ const roleMeta = {
     admin: {
         label: "Admin workspace",
         icon: ShieldCheck,
-        badgeBg: "bg-amber-100 text-amber-800 border-amber-200",
-        dot: "bg-amber-600",
+        badgeBg: "bg-green-100 text-green-800 border-green-200",
+        dot: "bg-green-600",
     },
 };
 
@@ -45,22 +45,22 @@ export async function DashboardSidebar() {
 
     return (
         <Sidebar
-            className="border-stone-200 bg-stone-50 **:data-[slot=sidebar-inner]:bg-stone-50"
+            className="border-emerald-100 bg-emerald-50/40 **:data-[slot=sidebar-inner]:bg-emerald-50/40"
             style={
                 {
-                    "--sidebar": "oklch(0.985 0.003 75)",
-                    "--sidebar-foreground": "oklch(0.32 0.01 50)",
-                    "--sidebar-accent": "oklch(0.96 0.02 70)",
-                    "--sidebar-accent-foreground": "oklch(0.55 0.18 45)",
-                    "--sidebar-border": "oklch(0.91 0.008 75)",
-                    "--sidebar-ring": "oklch(0.70 0.16 50)",
+                    "--sidebar": "oklch(0.985 0.006 155)",
+                    "--sidebar-foreground": "oklch(0.32 0.02 155)",
+                    "--sidebar-accent": "oklch(0.96 0.03 155)",
+                    "--sidebar-accent-foreground": "oklch(0.52 0.14 160)",
+                    "--sidebar-border": "oklch(0.91 0.012 155)",
+                    "--sidebar-ring": "oklch(0.68 0.15 160)",
                 } as React.CSSProperties
             }
         >
             <SidebarHeader className="gap-3.5 px-3 pt-4 pb-2">
 
                 {/* Solid Workspace Role Card */}
-                <div className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-white p-2.5 shadow-2xs">
+                <div className="flex items-center gap-2.5 rounded-xl border border-emerald-100 bg-white p-2.5 shadow-2xs">
                     <span
                         className={`grid size-8 shrink-0 place-items-center rounded-lg border ${badgeBg}`}
                     >
@@ -70,7 +70,7 @@ export async function DashboardSidebar() {
                     <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                             <span className={`size-1.5 rounded-full ${dot}`} aria-hidden="true" />
-                            <p className="text-[9px] font-bold tracking-[0.14em] text-stone-400 uppercase">
+                            <p className="text-[9px] font-bold tracking-[0.14em] text-emerald-700/70 uppercase">
                                 Workspace
                             </p>
                         </div>
@@ -83,7 +83,7 @@ export async function DashboardSidebar() {
 
             <SidebarContent className="px-1">
                 <SidebarGroup className="p-2">
-                    <SidebarGroupLabel className="px-2 text-[10px] font-bold tracking-[0.16em] text-stone-400 uppercase">
+                    <SidebarGroupLabel className="px-2 text-[10px] font-bold tracking-[0.16em] text-emerald-700/70 uppercase">
                         Menu
                     </SidebarGroupLabel>
 
@@ -91,10 +91,10 @@ export async function DashboardSidebar() {
                 </SidebarGroup>
             </SidebarContent>
 
-            <SidebarFooter className="gap-1 border-t border-stone-200 bg-stone-50 p-3">
-                <div className="group flex items-center gap-2.5 rounded-xl  p-2.5 shadow-2xs transition-colors duration-200 hover:border-stone-300 hover:bg-stone-100">
+            <SidebarFooter className="gap-1 border-t border-emerald-100 bg-emerald-50/40 p-3">
+                <div className="group flex items-center gap-2.5 rounded-xl  p-2.5 shadow-2xs transition-colors duration-200 hover:border-emerald-200 hover:bg-emerald-50">
                     <span
-                        className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-linear-to-br from-stone-800 to-stone-950 bg-cover bg-center text-xs font-bold text-amber-50 ring-2 ring-stone-200"
+                        className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-linear-to-br from-emerald-700 to-teal-900 bg-cover bg-center text-xs font-bold text-emerald-50 ring-2 ring-emerald-100"
                         style={image ? { backgroundImage: `url(${image})` } : undefined}
                     >
                         {!image && initial}

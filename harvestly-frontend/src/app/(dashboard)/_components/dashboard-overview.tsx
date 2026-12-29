@@ -9,24 +9,24 @@ type Tone = "orange" | "emerald" | "sky" | "amber" | "violet";
 
 const toneStyles: Record<Tone, { icon: string; bar: string }> = {
     orange: {
-        icon: "bg-orange-50 text-orange-600 ring-orange-100",
-        bar: "from-orange-500 to-amber-400",
-    },
-    emerald: {
         icon: "bg-emerald-50 text-emerald-600 ring-emerald-100",
         bar: "from-emerald-500 to-teal-400",
     },
+    emerald: {
+        icon: "bg-green-50 text-green-600 ring-green-100",
+        bar: "from-green-500 to-emerald-400",
+    },
     sky: {
-        icon: "bg-sky-50 text-sky-600 ring-sky-100",
-        bar: "from-sky-500 to-cyan-400",
+        icon: "bg-teal-50 text-teal-600 ring-teal-100",
+        bar: "from-teal-500 to-emerald-400",
     },
     amber: {
-        icon: "bg-amber-50 text-amber-600 ring-amber-100",
-        bar: "from-amber-500 to-yellow-400",
+        icon: "bg-lime-50 text-lime-700 ring-lime-100",
+        bar: "from-lime-500 to-green-400",
     },
     violet: {
-        icon: "bg-violet-50 text-violet-600 ring-violet-100",
-        bar: "from-violet-500 to-purple-400",
+        icon: "bg-green-100 text-green-700 ring-green-200",
+        bar: "from-green-600 to-teal-400",
     },
 };
 
@@ -73,13 +73,13 @@ export function OverviewHero({
     children?: React.ReactNode;
 }) {
     return (
-        <section className="relative overflow-hidden rounded-2xl border border-orange-100 bg-linear-to-br from-orange-50 via-white to-amber-50 p-4 shadow-sm sm:rounded-3xl sm:p-6 lg:p-7">
+        <section className="relative overflow-hidden rounded-2xl border border-emerald-100 bg-linear-to-br from-emerald-50 via-white to-teal-50 p-4 shadow-sm sm:rounded-3xl sm:p-6 lg:p-7">
             <div
-                className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-orange-200/40 blur-3xl"
+                className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-emerald-200/40 blur-3xl"
                 aria-hidden="true"
             />
             <div
-                className="pointer-events-none absolute -bottom-20 -left-10 size-44 rounded-full bg-amber-200/30 blur-3xl"
+                className="pointer-events-none absolute -bottom-20 -left-10 size-44 rounded-full bg-teal-200/30 blur-3xl"
                 aria-hidden="true"
             />
             <div
@@ -88,8 +88,8 @@ export function OverviewHero({
             />
 
             <div className="relative">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[9px] font-bold tracking-[0.16em] text-orange-700 uppercase ring-1 ring-orange-100 sm:text-[10px]">
-                    <span className="size-1.5 rounded-full bg-orange-500" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[9px] font-bold tracking-[0.16em] text-emerald-700 uppercase ring-1 ring-emerald-100 sm:text-[10px]">
+                    <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
                     {badge}
                 </span>
 
@@ -125,8 +125,8 @@ export function HeroAction({
             className={cn(
                 "inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold transition-all duration-200 sm:w-auto sm:text-sm",
                 variant === "primary"
-                    ? "bg-linear-to-r from-orange-600 to-amber-500 text-white shadow-lg shadow-orange-600/20 hover:from-orange-500 hover:to-amber-400 hover:shadow-orange-500/30"
-                    : "border border-stone-200 bg-white/80 text-stone-700 shadow-sm hover:border-orange-200 hover:bg-white hover:text-orange-700"
+                    ? "bg-linear-to-r from-emerald-600 to-teal-500 text-white shadow-lg shadow-emerald-600/20 hover:from-emerald-500 hover:to-teal-400 hover:shadow-emerald-500/30"
+                    : "border border-stone-200 bg-white/80 text-stone-700 shadow-sm hover:border-emerald-200 hover:bg-white hover:text-emerald-700"
             )}
         >
             {children}
@@ -224,7 +224,7 @@ export function PanelAction({ href, children }: { href: string; children: React.
     return (
         <Link
             href={href}
-            className="inline-flex items-center gap-1 text-[10px] font-bold text-orange-700 transition-colors hover:text-orange-800 sm:text-xs"
+            className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 transition-colors hover:text-emerald-800 sm:text-xs"
         >
             {children}
             <ArrowUpRight className="size-3" aria-hidden="true" />
@@ -261,7 +261,7 @@ export function PanelEmptyState({
 }) {
     return (
         <div className="flex flex-col items-center justify-center rounded-xl bg-stone-50/70 px-4 py-8 text-center ring-1 ring-stone-100">
-            <span className="grid size-10 place-items-center rounded-xl bg-white text-orange-600 shadow-sm ring-1 ring-orange-100">
+            <span className="grid size-10 place-items-center rounded-xl bg-white text-emerald-600 shadow-sm ring-1 ring-emerald-100">
                 <Icon className="size-5" aria-hidden="true" />
             </span>
             <p className="mt-2.5 text-xs font-bold text-slate-900">{title}</p>
@@ -291,9 +291,9 @@ export function QuickActions({ actions }: { actions: QuickAction[] }) {
                     <Link
                         key={title}
                         href={href}
-                        className="group flex items-center gap-3 rounded-xl border border-stone-200/90 bg-stone-50/60 p-3 transition-all duration-200 hover:border-orange-200 hover:bg-orange-50/60"
+                        className="group flex items-center gap-3 rounded-xl border border-stone-200/90 bg-stone-50/60 p-3 transition-all duration-200 hover:border-emerald-200 hover:bg-emerald-50/60"
                     >
-                        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-orange-600 shadow-sm ring-1 ring-stone-200 transition-colors group-hover:text-orange-700 group-hover:ring-orange-200">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-emerald-600 shadow-sm ring-1 ring-stone-200 transition-colors group-hover:text-emerald-700 group-hover:ring-emerald-200">
                             <Icon className="size-4" aria-hidden="true" />
                         </span>
 
@@ -307,7 +307,7 @@ export function QuickActions({ actions }: { actions: QuickAction[] }) {
                         </span>
 
                         <ArrowUpRight
-                            className="size-3.5 shrink-0 text-stone-300 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-500"
+                            className="size-3.5 shrink-0 text-stone-300 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-500"
                             aria-hidden="true"
                         />
                     </Link>
