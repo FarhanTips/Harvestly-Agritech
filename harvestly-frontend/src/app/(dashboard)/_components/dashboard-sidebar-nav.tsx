@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bookmark, BriefcaseBusiness, Package, PlusCircle, Sprout, User, Users } from "lucide-react";
+import { Bookmark, BriefcaseBusiness, Package, PlusCircle, ReceiptText, Sprout, User, Users } from "lucide-react";
 
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
@@ -24,6 +24,7 @@ const menuItemsByRole = {
         { name: "Manage Crops", url: "/admin/crops", icon: Sprout },
         { name: "All Batches", url: "/admin/all-batches", icon: Package },
         { name: "Manage Users", url: "/admin/all-users", icon: Users },
+        { name: "Transactions", url: "/admin/transactions", icon: ReceiptText },
         { name: "My Profile", url: "/profile", icon: User },
     ],
 };

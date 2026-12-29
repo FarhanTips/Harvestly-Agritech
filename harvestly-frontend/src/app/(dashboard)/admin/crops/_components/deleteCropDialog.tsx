@@ -1,7 +1,5 @@
 
 
-
-
 "use client"
 import { Trash2, Trash2Icon } from "lucide-react"
 
@@ -25,15 +23,22 @@ export function DeleteCroptDialog({ cropId }: DeleteCropDialogProps) {
         setOpen(false);
 
         const result = await deleteCrop(cropId);
-        console.log("delete result", result);
-        if (result.deletedCount > 0) {
+
+        if (result.success) {
             toast.add({
                 title: "Delete Successful!",
-                description: "The crop has been deleted successfully.",
+                description: result.msg,
             });
             router.refresh();
+        } else {
+            toast.add({
+                title: "Delete Failed!",
+                description: result.msg,
+            });
         }
+
     }
+
     return (
         <AlertDialog open={open} onOpenChange={setOpen}>
             <AlertDialogTrigger
