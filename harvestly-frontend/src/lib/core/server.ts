@@ -69,6 +69,7 @@ export const authFetch = async (api: string, isPrivate = true) => {
     }
 
     const res = await fetch(api, {
+        cache: "no-store",
         headers: token
             ? { authorization: `Bearer ${token}` }
             : undefined
