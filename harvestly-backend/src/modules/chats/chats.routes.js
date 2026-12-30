@@ -4,7 +4,7 @@ import { Router } from "express";
 import 'dotenv/config';
 import { GoogleGenAI } from "@google/genai";
 import { verifyToken } from "../../config/jwtTokenVerify.js";
-import { HARVESTLY_SYSTEM_INSTRUCTION } from "./faq.ts";
+import { HARVESTLY_SYSTEM_INSTRUCTION } from "./faq.js";
 
 export const chatRouter = Router();
 
