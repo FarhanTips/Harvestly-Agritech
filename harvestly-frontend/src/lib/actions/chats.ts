@@ -9,4 +9,4 @@ export const sendChatMessage = async (message: string) => {
     const res = await authMutate(api, "POST", { message });
 
     return res;
-};
+}
