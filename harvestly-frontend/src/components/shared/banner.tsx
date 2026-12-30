@@ -74,7 +74,7 @@ const Banner = () => {
                 {/* Soft glow behind the image */}
                 <div
                     aria-hidden="true"
-                    className="absolute -inset-6 -z-10 rounded-[3rem] bg-linear-to-tr from-emerald-500/25 via-green-400/20 to-lime-300/20 blur-2xl"
+                    className="absolute inset-0 -z-10 rounded-[3rem] bg-linear-to-tr from-emerald-500/25 via-green-400/20 to-lime-300/20 blur-2xl sm:-inset-6"
                 />
                 <div
                     aria-hidden="true"
