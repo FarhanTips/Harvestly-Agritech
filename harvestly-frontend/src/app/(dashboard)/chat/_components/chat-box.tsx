@@ -1,3 +1,5 @@
+
+
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
@@ -76,7 +78,7 @@ export function ChatBox() {
 
     return (
         <>
-            <div className="flex h-[calc(100dvh-13.5rem)] max-h-[720px] min-h-[380px] flex-col overflow-hidden rounded-2xl border border-emerald-200/80 bg-white shadow-sm shadow-emerald-900/5">
+            <div className="flex h-[calc(100dvh-13.5rem)] max-h-180 min-h-95 flex-col overflow-hidden rounded-2xl border border-emerald-200/80 bg-white shadow-sm shadow-emerald-900/5">
                 {/* Chat header */}
                 <div className="flex items-center gap-2.5 border-b border-emerald-100 bg-linear-to-r from-emerald-50/80 to-teal-50/60 px-3.5 py-2.5 sm:gap-3 sm:px-5 sm:py-3">
                     <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-linear-to-br from-emerald-600 to-teal-500 text-white shadow-sm shadow-emerald-500/25 sm:size-10">
@@ -147,7 +149,7 @@ export function ChatBox() {
                                         </span>
 
                                         {isUser ? (
-                                            <p className="max-w-[85%] rounded-2xl rounded-br-md bg-linear-to-br from-emerald-600 to-teal-600 px-3 py-2 text-[13px] leading-relaxed break-words whitespace-pre-wrap text-white shadow-sm shadow-emerald-600/20 sm:max-w-[80%] sm:px-3.5 sm:py-2.5 sm:text-sm">
+                                            <p className="max-w-[85%] rounded-2xl rounded-br-md bg-linear-to-br from-emerald-600 to-teal-600 px-3 py-2 text-[13px] leading-relaxed wrap-break-word whitespace-pre-wrap text-white shadow-sm shadow-emerald-600/20 sm:max-w-[80%] sm:px-3.5 sm:py-2.5 sm:text-sm">
                                                 {message.text}
                                             </p>
                                         ) : (
@@ -176,8 +178,8 @@ export function ChatBox() {
                                         <Bot className="size-3.5 sm:size-4" aria-hidden="true" />
                                     </span>
                                     <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-emerald-100 bg-emerald-50/70 px-4 py-3">
-                                        <span className="size-1.5 animate-bounce rounded-full bg-emerald-500 [animation-delay:-0.3s]" />
-                                        <span className="size-1.5 animate-bounce rounded-full bg-emerald-500 [animation-delay:-0.15s]" />
+                                        <span className="size-1.5 animate-bounce rounded-full bg-emerald-500 animation-delay-[-0.3s]" />
+                                        <span className="size-1.5 animate-bounce rounded-full bg-emerald-500 animation-delay-[-0.15s]" />
                                         <span className="size-1.5 animate-bounce rounded-full bg-emerald-500" />
                                     </div>
                                 </div>
@@ -224,9 +226,10 @@ export function ChatBox() {
                 </div>
             </div>
 
-            <p className="mt-2 px-2 text-center text-[11px] leading-relaxed text-stone-400">
+            <p className="mt-6 mb-16 px-2 text-center text-[11px] leading-relaxed text-stone-400">
                 Harvestly Assistant can make mistakes. For account or order details, please check your dashboard.
             </p>
         </>
     );
 }
+
