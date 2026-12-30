@@ -143,3 +143,96 @@
     @apply font-sans;
   }
 }
+
+/* Markdown formatting for AI chat replies */
+.chat-markdown {
+  @apply text-sm leading-relaxed break-words;
+}
+
+.chat-markdown > *:first-child {
+  @apply mt-0;
+}
+
+.chat-markdown > *:last-child {
+  @apply mb-0;
+}
+
+.chat-markdown p {
+  @apply my-1.5;
+}
+
+.chat-markdown a {
+  @apply font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800;
+}
+
+.chat-markdown strong {
+  @apply font-bold text-stone-900;
+}
+
+.chat-markdown h1 {
+  @apply mt-3 mb-1.5 text-base font-bold text-stone-900;
+}
+
+.chat-markdown h2 {
+  @apply mt-3 mb-1.5 text-sm font-bold text-stone-900;
+}
+
+.chat-markdown h3 {
+  @apply mt-2.5 mb-1 text-sm font-bold text-stone-900;
+}
+
+.chat-markdown ul {
+  @apply my-1.5 list-disc space-y-1 pl-5;
+}
+
+.chat-markdown ol {
+  @apply my-1.5 list-decimal space-y-1 pl-5;
+}
+
+.chat-markdown li > p {
+  @apply my-0;
+}
+
+.chat-markdown .contains-task-list {
+  @apply list-none pl-1;
+}
+
+.chat-markdown input[type="checkbox"] {
+  @apply mr-1.5 accent-emerald-600;
+}
+
+.chat-markdown code {
+  @apply rounded-md bg-stone-200/70 px-1 py-0.5 text-xs font-medium text-stone-800;
+}
+
+.chat-markdown pre {
+  @apply my-2 overflow-x-auto rounded-xl bg-stone-900 p-3 text-xs leading-relaxed text-stone-100;
+}
+
+.chat-markdown pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+
+.chat-markdown blockquote {
+  @apply my-2 border-l-2 border-emerald-400 pl-3 text-stone-600;
+}
+
+.chat-markdown table {
+  @apply my-2 block w-full overflow-x-auto border-collapse text-xs;
+}
+
+.chat-markdown th {
+  @apply border border-emerald-200 bg-emerald-100/70 px-2 py-1.5 text-left font-bold whitespace-nowrap text-stone-900;
+}
+
+.chat-markdown td {
+  @apply border border-emerald-100 px-2 py-1.5 align-top;
+}
+
+.chat-markdown img {
+  @apply my-2 max-w-full rounded-xl border border-emerald-100;
+}
+
+.chat-markdown hr {
+  @apply my-3 border-emerald-100;
+}

@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, CreditCard, Package, PlusCircle, ReceiptText, Sprout, UserRound, Users } from "lucide-react";
+import { ClipboardList, CreditCard, MessageCircle, Package, PlusCircle, ReceiptText, Sprout, UserRound, Users } from "lucide-react";
 
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
@@ -13,11 +13,13 @@ const menuItemsByRole = {
     user: [
         { name: "My Orders", url: "/user/my-orders", icon: ClipboardList },
         { name: "Payment History", url: "/user/payments", icon: CreditCard },
+        { name: "Chat", url: "/chat", icon: MessageCircle },
         { name: "Profile", url: "/profile", icon: UserRound },
     ],
     operator: [
         { name: "Add Batch", url: "/operator/addBatch", icon: PlusCircle },
         { name: "My Batches", url: "/operator/my-batches", icon: Package },
+        { name: "Chat", url: "/chat", icon: MessageCircle },
         { name: "My Profile", url: "/profile", icon: UserRound },
     ],
     admin: [
@@ -25,6 +27,7 @@ const menuItemsByRole = {
         { name: "All Batches", url: "/admin/all-batches", icon: Package },
         { name: "Manage Users", url: "/admin/all-users", icon: Users },
         { name: "Transactions", url: "/admin/transactions", icon: ReceiptText },
+        { name: "Chat", url: "/chat", icon: MessageCircle },
         { name: "My Profile", url: "/profile", icon: UserRound },
     ],
 };
