@@ -104,7 +104,7 @@ const BrowseBatchesPage = async ({ searchParams }: BrowseBatchesPageProps) => {
                             ))}
                         </div>
 
-                        <Pagination className="py-20">
+                        <Pagination className="pt-34 pb-20">
                             <PaginationContent>
                                 <PaginationItem>
                                     <Link href={getPageUrl(Math.max(1, currentPage - 1))}>
