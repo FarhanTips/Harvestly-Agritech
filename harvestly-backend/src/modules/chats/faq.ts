@@ -1,5 +1,6 @@
 
 
+
 // Harvestly project knowledge base for the AI chat assistant.
 // Keep the facts below in sync with the app whenever features or rules change.
 // The AI must treat this file as its only source of truth about Harvestly.
