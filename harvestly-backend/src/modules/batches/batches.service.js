@@ -190,7 +190,7 @@ export const getAllOpenBatchesService = async (reqQuery) => {
     // console.log("req.query", reqQuery);
     const query = { status: "open" };
     let sortOption = {};
-    let equipLimit = 0;
+    let batchLimit = 0;
 
     if (reqQuery) {
         if (reqQuery.district) {
@@ -219,7 +219,7 @@ export const getAllOpenBatchesService = async (reqQuery) => {
             if (reqQuery.sort === "desc") {
                 sortOption = { pricePerKg: -1 };
             }
-            
+
             if (reqQuery.sort === "newest") {
                 sortOption = { createdAt: -1 };
             }
@@ -227,11 +227,20 @@ export const getAllOpenBatchesService = async (reqQuery) => {
 
         // limit
         if (reqQuery.limit) {
-            equipLimit = Number(reqQuery.limit);
+            batchLimit = Number(reqQuery.limit);
         }
     }
 
-    const result = await batchesCollection.find(query).sort(sortOption).limit(equipLimit).toArray();
+    if (reqQuery.page) {
+        const skipPage = (Number(reqQuery.page) - 1) * 9;
+        const totalBatches = await batchesCollection.countDocuments(query);
+        const totalPages = Math.ceil(totalBatches / 9);
+
+        const result = await batchesCollection.find(query).sort(sortOption).skip(skipPage).limit(9).toArray();
+        return { allOpenBatches: result, totalPages, totalBatches };
+    }
+
+    const result = await batchesCollection.find(query).sort(sortOption).limit(batchLimit).toArray();
     return result;
 }
 
