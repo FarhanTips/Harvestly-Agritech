@@ -14,7 +14,7 @@ chatRouter.get("/general", async (req, res) => {
     // console.log("Selected Gemini Model:", process.env.GEMINI_AI_MODEL);
     const interaction = await ai.interactions.create({
         model: process.env.GEMINI_AI_MODEL,
-        input: "Where is Seikh Hasina",
+        input: "What is the capital of turkey",
     });
     console.log(interaction.output_text);
 
