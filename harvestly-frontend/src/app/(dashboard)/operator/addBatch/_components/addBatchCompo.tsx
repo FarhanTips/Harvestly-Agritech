@@ -121,7 +121,7 @@ const AddBatchCompo = ({ allCropsThreeFields }: { allCropsThreeFields: CropThree
             if (postResult.insertedId) {
                 toast.add({
                     type: "success",
-                    description: "Batch submitted for approval.",
+                    description: "Batch Added Successfully!",
                 });
 
                 form.reset();
