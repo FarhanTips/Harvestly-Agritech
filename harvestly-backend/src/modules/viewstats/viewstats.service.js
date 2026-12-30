@@ -1,11 +1,13 @@
 
 
+
+
 import { ordersCollection } from "../orders/orders.model.js";
 
 
 
 // user
-export const getBuyerOverviewService = async (buyerEmail) => {
+export const getBuyerStatsService = async (buyerEmail) => {
 
     const result = await ordersCollection.aggregate([
         {
@@ -136,3 +138,4 @@ export const getBuyerOverviewService = async (buyerEmail) => {
         failedOrders: 0
     };
 };
+

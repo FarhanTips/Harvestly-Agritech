@@ -7,7 +7,8 @@ import { userRouter } from "../modules/users/users.routes.js";
 import { paymentRouter } from "../modules/payments/payments.routes.js";
 import { orderRouter } from "../modules/orders/orders.routes.js";
 import { chatRouter } from "../modules/chats/chats.routes.js";
-import { overviewRouter } from "../modules/overViews/overviews.routes.js";
+import { viewRouter } from "../modules/viewstats/viewstats.routes.js";
+
 
 
 const router = Router();
@@ -18,7 +19,7 @@ router.use("/users", userRouter);
 router.use("/payments", paymentRouter);
 router.use("/orders", orderRouter);
 router.use("/chats", chatRouter);
-router.use("/overviews", overviewRouter);
+router.use("/stats", viewRouter);
 
 
 
