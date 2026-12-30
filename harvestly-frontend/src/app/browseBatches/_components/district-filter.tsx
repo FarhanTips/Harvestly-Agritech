@@ -29,6 +29,8 @@ export function DistrictFilter({ allDistrictsofAllOpenBatches }: { allDistrictso
             params.set("district", value);
         }
 
+        params.set("page", "1"); // Reset pagination
+
 
         router.push(`/browseBatches?${params.toString()}`);
     };

@@ -23,6 +23,8 @@ export function SearchBatches() {
             params.delete("search");
         }
 
+        params.set("page", "1"); // Reset pagination
+
         router.push(`/browseBatches?${params.toString()}`);
     };
 

@@ -26,6 +26,8 @@ export function SortFilter() {
             params.set("sort", value);
         }
 
+        params.set("page", "1"); // Reset pagination
+
         router.push(`/browseBatches?${params.toString()}`);
     };
 

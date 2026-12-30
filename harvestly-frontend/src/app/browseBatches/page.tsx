@@ -8,6 +8,8 @@ import { CategoryFilter } from "./_components/category-filter";
 import { DistrictFilter } from "./_components/district-filter";
 import { SearchBatches } from "./_components/search-batches";
 import { SortFilter } from "./_components/sort-filter";
+import { Pagination, PaginationContent, PaginationItem } from "@/components/ui/pagination"
+import Link from "next/link";
 
 
 
@@ -16,15 +18,38 @@ interface BrowseBatchesPageProps {
 }
 
 
+interface GetAllOpenBatchesProps {
+    allOpenBatches: BatchType[];
+    totalPages: number,
+    totalBatches: number
+}
+
+
+
+
 const BrowseBatchesPage = async ({ searchParams }: BrowseBatchesPageProps) => {
     const queryObject = await searchParams;
     // console.log("deko",queryObject);
-    const query = new URLSearchParams(queryObject as Record<string, string>).toString();
-    // console.log("query from searchParams", query);
+    const params = new URLSearchParams(queryObject as Record<string, string>);
+
+    const currentPage = Number(params.get("page")) || 1;
+    console.log("current page", currentPage);
 
 
-    const allOpenBatches: BatchType[] = await getAllOpenBatches(query);
+    params.set("page", String(currentPage));
+    const query = params.toString();
+    console.log("query", query);
+    const { allOpenBatches, totalPages, totalBatches }: GetAllOpenBatchesProps = await getAllOpenBatches(query);
     const allDistrictsofAllOpenBatches: BatchType[] = await getAllDistrictsofAllOpenBatches();
+
+
+    const getPageUrl = (page: number) => {
+        const newParams = new URLSearchParams(params.toString());
+
+        newParams.set("page", String(page));
+
+        return `/browseBatches?${newParams.toString()}`;
+    };
 
 
     return (
@@ -40,8 +65,8 @@ const BrowseBatchesPage = async ({ searchParams }: BrowseBatchesPageProps) => {
                         Browse Harvest Batches
                     </h1>
                     <p className="mt-2 text-sm text-stone-500">
-                        {allOpenBatches.length}{" "}
-                        {allOpenBatches.length === 1 ? "batch" : "batches"}{" "}
+                        {totalBatches}{" "}
+                        {totalBatches < 2 ? "batch" : "batches"}{" "}
                         from verified farmer groups. Pre-order fresh produce before it sells out!
                     </p>
                 </div>
@@ -55,6 +80,7 @@ const BrowseBatchesPage = async ({ searchParams }: BrowseBatchesPageProps) => {
                 </div>
 
                 {allOpenBatches.length === 0 ? (
+
                     <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-300 bg-white/70 px-6 py-16 text-center">
                         <span className="grid size-14 place-items-center rounded-2xl bg-emerald-100 text-emerald-600">
                             <Package className="size-7" aria-hidden="true" />
@@ -68,14 +94,48 @@ const BrowseBatchesPage = async ({ searchParams }: BrowseBatchesPageProps) => {
                             soon for fresh harvests.
                         </p>
                     </div>
+
+
                 ) : (
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        {allOpenBatches.map((batch) => (
-                            <BatchesCard key={batch._id} batch={batch} />
-                        ))}
+                    <div>
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                            {allOpenBatches.map((batch) => (
+                                <BatchesCard key={batch._id} batch={batch} />
+                            ))}
+                        </div>
+
+                        <Pagination className="py-20">
+                            <PaginationContent>
+                                <PaginationItem>
+                                    <Link href={getPageUrl(Math.max(1, currentPage - 1))}>
+                                        {"≺ Previous"}
+                                    </Link>
+                                </PaginationItem>
+
+                                {
+                                    Array.from({ length: totalPages }, (_, i) => i + 1).map((elem: number, idx: number) =>
+                                        <PaginationItem key={idx}>
+                                            <Link href={getPageUrl(elem)} className=
+                                                {`px-3 py-2 rounded-md mx-0.5 hover:bg-gray-100 hover:text-black ${currentPage === elem ? "bg-green-500 text-white" : ""}`}>
+                                                {elem}
+                                            </Link>
+                                        </PaginationItem>
+
+                                    )
+                                }
+
+                                <PaginationItem>
+                                    <Link href={getPageUrl(Math.min(totalPages, currentPage + 1))}>
+                                        {"Next ≻"}
+                                    </Link>
+                                </PaginationItem>
+                            </PaginationContent>
+                        </Pagination>
                     </div>
                 )}
             </section>
+
+
         </main>
     );
 };
