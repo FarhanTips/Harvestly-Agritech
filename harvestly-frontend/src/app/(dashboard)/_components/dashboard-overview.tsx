@@ -5,7 +5,7 @@ import { ArrowUpRight, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-type Tone = "orange" | "emerald" | "sky" | "amber" | "violet";
+type Tone = "orange" | "emerald" | "sky" | "amber" | "violet" | "rose";
 
 const toneStyles: Record<Tone, { icon: string; bar: string }> = {
     orange: {
@@ -27,6 +27,10 @@ const toneStyles: Record<Tone, { icon: string; bar: string }> = {
     violet: {
         icon: "bg-green-100 text-green-700 ring-green-200",
         bar: "from-green-600 to-teal-400",
+    },
+    rose: {
+        icon: "bg-rose-50 text-rose-600 ring-rose-100",
+        bar: "from-rose-500 to-orange-400",
     },
 };
 

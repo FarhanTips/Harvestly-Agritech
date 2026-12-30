@@ -4,25 +4,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, CreditCard, MessageCircle, Package, PlusCircle, ReceiptText, Sprout, UserRound, Users } from "lucide-react";
+import { ClipboardList, CreditCard, LayoutDashboard, MessageCircle, Package, PlusCircle, ReceiptText, Sprout, UserRound, Users } from "lucide-react";
 
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
 const menuItemsByRole = {
     user: [
+        { name: "Overview", url: "/user", icon: LayoutDashboard },
         { name: "My Orders", url: "/user/my-orders", icon: ClipboardList },
         { name: "Payment History", url: "/user/payments", icon: CreditCard },
         { name: "Chat", url: "/chat", icon: MessageCircle },
         { name: "Profile", url: "/profile", icon: UserRound },
     ],
     operator: [
+        { name: "Overview", url: "/operator", icon: LayoutDashboard },
         { name: "Add Batch", url: "/operator/addBatch", icon: PlusCircle },
         { name: "My Batches", url: "/operator/my-batches", icon: Package },
         { name: "Chat", url: "/chat", icon: MessageCircle },
         { name: "My Profile", url: "/profile", icon: UserRound },
     ],
     admin: [
+        { name: "Overview", url: "/admin", icon: LayoutDashboard },
         { name: "Manage Crops", url: "/admin/crops", icon: Sprout },
         { name: "All Batches", url: "/admin/all-batches", icon: Package },
         { name: "Manage Users", url: "/admin/all-users", icon: Users },
@@ -41,7 +44,7 @@ export function DashboardSidebarNav({ role }: { role: DashboardRole }) {
     return (
         <SidebarMenu className="gap-1.5">
             {items.map(({ name, url, icon: Icon }) => {
-                const active = pathname === url || pathname.startsWith(`${url}/`);
+                const active = pathname === url;
 
                 return (
                     <SidebarMenuItem key={name}>
