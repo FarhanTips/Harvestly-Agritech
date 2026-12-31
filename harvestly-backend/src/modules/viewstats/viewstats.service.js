@@ -4,6 +4,8 @@
 
 import { batchesCollection } from "../batches/batches.model.js";
 import { ordersCollection } from "../orders/orders.model.js";
+import { paymentsCollection } from "../payments/payments.model.js";
+import { usersCollection } from "../users/users.model.js";
 
 
 
@@ -143,7 +145,7 @@ export const getBuyerStatsService = async (buyerEmail) => {
 
 
 
-
+// operator
 export const getOperatorStatsService = async (operatorEmail) => {
     const result = await batchesCollection.aggregate([
         // 1. Find operator's batches
@@ -318,6 +320,88 @@ export const getOperatorStatsService = async (operatorEmail) => {
         totalKgSold: 0,
         totalRevenue: 0,
         refundPending: 0
+    };
+};
+
+
+export const getAdminStatsService = async () => {
+    const [
+        userStats,
+        totalBatches,
+        revenueStats
+    ] = await Promise.all([
+
+        // 1. Users and operators statistics
+        usersCollection.aggregate([
+            {
+                $group: {
+                    _id: null,
+
+                    totalBuyers: {
+                        $sum: {
+                            $cond: [
+                                { $eq: ["$userRole", "user"] },
+                                1,
+                                0
+                            ]
+                        }
+                    },
+
+                    totalOperators: {
+                        $sum: {
+                            $cond: [
+                                { $eq: ["$userRole", "operator"] },
+                                1,
+                                0
+                            ]
+                        }
+                    },
+
+                    pendingVerification: {
+                        $sum: {
+                            $cond: [
+                                {
+                                    $and: [
+                                        { $eq: ["$userRole", "operator"] },
+                                        { $eq: ["$isVerified", false] }
+                                    ]
+                                },
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                }
+            }
+        ]).toArray(),
+
+        // 2. Total batches
+        batchesCollection.countDocuments(),
+
+        // 3. Total revenue from valid payments
+        paymentsCollection.aggregate([
+            {
+                $match: {
+                    status: "VALID"
+                }
+            },
+            {
+                $group: {
+                    _id: null,
+                    totalRevenue: {
+                        $sum: "$amount"
+                    }
+                }
+            }
+        ]).toArray()
+    ]);
+
+    return {
+        totalBuyers: userStats[0]?.totalBuyers ?? 0,
+        totalOperators: userStats[0]?.totalOperators ?? 0,
+        pendingVerification: userStats[0]?.pendingVerification ?? 0,
+        totalBatches,
+        totalRevenue: revenueStats[0]?.totalRevenue ?? 0
     };
 };
 
