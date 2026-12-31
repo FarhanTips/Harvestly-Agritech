@@ -18,3 +18,13 @@ export interface OperatorOverviewType {
     refundPending: number;
 }
 
+
+export interface AdminOverviewType {
+    totalBuyers: number;
+    totalOperators: number;
+    pendingVerification: number;
+    totalBatches: number;
+    totalRevenue: number;
+}
+
+
