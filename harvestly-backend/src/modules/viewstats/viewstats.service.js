@@ -2,6 +2,7 @@
 
 
 
+import { batchesCollection } from "../batches/batches.model.js";
 import { ordersCollection } from "../orders/orders.model.js";
 
 
@@ -136,6 +137,187 @@ export const getBuyerStatsService = async (buyerEmail) => {
         totalSpent: 0,
         refundPending: 0,
         failedOrders: 0
+    };
+};
+
+
+
+
+
+export const getOperatorStatsService = async (operatorEmail) => {
+    const result = await batchesCollection.aggregate([
+        // 1. Find operator's batches
+        {
+            $match: {
+                operatorEmail
+            }
+        },
+
+        // 2. Batch statistics
+        {
+            $group: {
+                _id: null,
+
+                totalBatches: {
+                    $sum: 1
+                },
+
+                openBatches: {
+                    $sum: {
+                        $cond: [
+                            { $eq: ["$status", "open"] },
+                            1,
+                            0
+                        ]
+                    }
+                },
+
+                batchIds: {
+                    $push: {
+                        $toString: "$_id"
+                    }
+                }
+            }
+        },
+
+        // 3. Match orders using String batchId
+        {
+            $lookup: {
+                from: "orders",
+                localField: "batchIds",
+                foreignField: "batchId",
+                as: "orders"
+            }
+        },
+
+        // 4. Match payments using String orderId
+        {
+            $lookup: {
+                from: "payments",
+                let: {
+                    orderIds: {
+                        $map: {
+                            input: "$orders",
+                            as: "order",
+                            in: {
+                                $toString: "$$order._id"
+                            }
+                        }
+                    }
+                },
+                pipeline: [
+                    {
+                        $match: {
+                            $expr: {
+                                $and: [
+                                    {
+                                        $in: [
+                                            "$orderId",
+                                            "$$orderIds"
+                                        ]
+                                    },
+                                    {
+                                        $eq: ["$status", "VALID"]
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                as: "validPayments"
+            }
+        },
+
+        // 5. Calculate statistics
+        {
+            $project: {
+                _id: 0,
+
+                totalBatches: 1,
+                openBatches: 1,
+
+                // Total kg sold from valid payments
+                totalKgSold: {
+                    $sum: {
+                        $map: {
+                            input: "$validPayments",
+                            as: "payment",
+                            in: {
+                                $let: {
+                                    vars: {
+                                        matchedOrder: {
+                                            $arrayElemAt: [
+                                                {
+                                                    $filter: {
+                                                        input: "$orders",
+                                                        as: "order",
+                                                        cond: {
+                                                            $eq: [
+                                                                {
+                                                                    $toString: "$$order._id"
+                                                                },
+                                                                "$$payment.orderId"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                0
+                                            ]
+                                        }
+                                    },
+                                    in: {
+                                        $ifNull: [
+                                            "$$matchedOrder.quantityKg",
+                                            0
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+
+                // Total revenue from valid payments
+                totalRevenue: {
+                    $sum: "$validPayments.amount"
+                },
+
+                // Refund pending amount
+                refundPending: {
+                    $sum: {
+                        $map: {
+                            input: {
+                                $filter: {
+                                    input: "$orders",
+                                    as: "order",
+                                    cond: {
+                                        $eq: [
+                                            "$$order.paymentStatus",
+                                            "refund_pending"
+                                        ]
+                                    }
+                                }
+                            },
+                            as: "order",
+                            in: {
+                                $ifNull: [
+                                    "$$order.totalAmount",
+                                    0
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]).toArray();
+
+    return result[0] || {
+        totalBatches: 0,
+        openBatches: 0,
+        totalKgSold: 0,
+        totalRevenue: 0,
+        refundPending: 0
     };
 };
 
