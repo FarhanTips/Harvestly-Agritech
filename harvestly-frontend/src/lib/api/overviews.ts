@@ -9,3 +9,10 @@ export const getBuyerOverview = async () => {
     return res;
 };
 
+
+export const getOperatorOverview = async () => {
+    const api = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/stats/operator-overview`;
+    const res = await authFetch(api);
+    return res;
+};
+

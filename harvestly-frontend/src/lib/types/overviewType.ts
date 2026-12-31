@@ -8,3 +8,13 @@ export type BuyerOverviewType = {
     refundPending: number;
     failedOrders: number;
 };
+
+
+export interface OperatorOverviewType {
+    totalBatches: number;
+    openBatches: number;
+    totalKgSold: number;
+    totalRevenue: number;
+    refundPending: number;
+}
+
